@@ -6,6 +6,9 @@ export interface Props {
 }
 
 const { label, kind = 'image', height = '14rem' } = Astro.props;
+const labelHtml = label
+  .replaceAll('BlenderKit', '<span class="brand-blenderkit">BlenderKit</span>')
+  .replaceAll('Godot', '<span class="brand-godot">Godot</span>');
 ---
 
 <div
@@ -43,5 +46,5 @@ const { label, kind = 'image', height = '14rem' } = Astro.props;
       <polyline points="21 15 16 10 5 21" />
     </svg>
   )}
-  <span class="placeholder-panel__label">{label}</span>
+  <span class="placeholder-panel__label" set:html={labelHtml} />
 </div>

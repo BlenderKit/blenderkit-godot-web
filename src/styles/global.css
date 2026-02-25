@@ -1,20 +1,30 @@
 :root {
-  --color-bg: #111114;
-  --color-surface: #1a1a1f;
-  --color-border: #2a2a30;
-  --color-text: #e8e8ea;
-  --color-muted: #9898a0;
-  --color-accent: #ff6600;
-  --color-accent-hover: #ff8533;
-  --color-info: #478cbf;
-  --color-success: #5fa832;
+  --color-bg: #141a23;
+  --color-bg-elevated: #18202a;
+  --color-surface: #1e2632;
+  --color-surface-2: #263142;
+  --color-border: rgba(137, 160, 187, 0.2);
+  --color-border-strong: rgba(137, 160, 187, 0.32);
+  --color-text: #f2f6fb;
+  --color-muted: #b0bccd;
+  --color-accent: #478cbf;
+  --color-accent-hover: #5a9bcc;
+  --color-accent-soft: rgba(71, 140, 191, 0.16);
+  --color-info: #6ea8d8;
+  --color-success: #7dc74d;
+  --color-blenderkit: #d88a58;
+  --color-blenderkit-hover: #e39a6a;
+  --color-blenderkit-soft: rgba(216, 138, 88, 0.14);
 
   --font-family-sans:
-    'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
-    'Helvetica Neue', Arial, sans-serif;
+    'Manrope', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-family-mono:
+    'JetBrains Mono', 'SFMono-Regular', 'Menlo', 'Consolas', 'Liberation Mono', monospace;
 
-  --container-width: 1100px;
-  --radius-md: 0.75rem;
+  --container-width: 1160px;
+  --radius-sm: 0.75rem;
+  --radius-md: 1rem;
+  --radius-lg: 1.25rem;
 }
 
 *,
@@ -25,19 +35,42 @@
 
 html {
   scroll-behavior: smooth;
-  background-color: var(--color-bg);
+  background: var(--color-bg);
   color: var(--color-text);
   font-family: var(--font-family-sans);
 }
 
 body {
-  background-color: var(--color-bg);
-  color: var(--color-text);
   margin: 0;
+  color: var(--color-text);
+  background: var(--color-bg);
+}
+
+main,
+footer,
+nav {
+  position: relative;
+  z-index: 1;
+}
+
+img,
+svg,
+video {
+  display: block;
+  max-width: 100%;
 }
 
 a {
   color: inherit;
+}
+
+code {
+  font-family: var(--font-family-mono);
+}
+
+::selection {
+  background: rgba(71, 140, 191, 0.28);
+  color: var(--color-text);
 }
 
 :focus-visible {
@@ -46,7 +79,7 @@ a {
 }
 
 .container {
-  max-width: var(--container-width);
+  width: min(100%, calc(var(--container-width) + 3rem));
   margin: 0 auto;
   padding-inline: 1.5rem;
 }
@@ -63,9 +96,10 @@ a {
 
 .divider hr {
   max-width: var(--container-width);
+  height: 1px;
   margin: 0 auto;
   border: 0;
-  border-top: 1px solid var(--color-border);
+  background: var(--color-border);
 }
 
 .placeholder-panel {
@@ -74,41 +108,72 @@ a {
   min-height: var(--placeholder-height);
   display: grid;
   place-content: center;
-  gap: 0.5rem;
+  gap: 0.65rem;
   text-align: center;
   color: var(--color-muted);
   border-style: dashed;
+  border-color: rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.015);
 }
 
 .placeholder-panel__icon {
   display: block;
   margin: 0 auto;
+  color: rgba(255, 255, 255, 0.7);
 }
 
 .placeholder-panel__label {
   font-size: 0.8rem;
+  letter-spacing: 0.02em;
 }
 
 .mono-panel {
-  padding: 1.5rem 1.75rem;
-  font-family: 'Courier New', Courier, monospace;
-  font-size: 0.8rem;
+  padding: 1.25rem 1.4rem;
+  font-family: var(--font-family-mono);
+  font-size: 0.78rem;
   line-height: 1.8;
   color: var(--color-muted);
+  background-color: rgba(255, 255, 255, 0.01);
 }
 
 .mono-panel__title {
-  margin: 0 0 0.75rem;
+  margin: 0 0 0.8rem;
   color: var(--color-text);
   font-family: var(--font-family-sans);
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.06em;
+  font-size: 0.73rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
+}
+
+.brand-blenderkit {
+  color: var(--color-blenderkit);
+}
+
+.brand-godot {
+  color: var(--color-accent);
+}
+
+@media (max-width: 720px) {
+  .container {
+    padding-inline: 1rem;
+    width: min(100%, calc(var(--container-width) + 2rem));
+  }
+
+  .divider {
+    padding-inline: 1rem;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }

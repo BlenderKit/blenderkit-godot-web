@@ -12,6 +12,18 @@ const requirements = [
   { label: 'Architectures', value: 'x86_64, arm64' },
   { label: 'Web browser', value: 'permission to access local network (to connect to BlenderKit Client)' },
 ];
+
+const stylizeBrands = (value: string) =>
+  value
+    .split(/(<[^>]+>)/g)
+    .map((part) =>
+      part.startsWith('<')
+        ? part
+        : part
+            .replaceAll('BlenderKit', '<span class="brand-blenderkit">BlenderKit</span>')
+            .replaceAll('Godot', '<span class="brand-godot">Godot</span>')
+    )
+    .join('');
 ---
 
 <Base>
@@ -20,171 +32,522 @@ const requirements = [
   <Divider />
 
   <Section id="requirements" label="Before you start" title="Requirements">
-    <p class="requirements__intro">BlenderKit Godot Plugin requires:</p>
-    <div class="requirements__list">
+    <p
+      class="requirements__intro"
+      set:html={stylizeBrands(
+        'BlenderKit Godot Plugin needs a compatible editor setup plus browser permission to talk to the local BlenderKit Client.'
+      )}
+    />
+
+    <div class="requirements__grid">
       {requirements.map(({ label, value }) => (
-        <div class="requirements__row panel">
-          <span class="requirements__label">{label}</span>
-          <span class="requirements__value">{value}</span>
+        <div class="requirements__card panel">
+          <span class="requirements__label" set:html={stylizeBrands(label)} />
+          <span class="requirements__value" set:html={stylizeBrands(value)} />
         </div>
       ))}
+    </div>
+
+    <div class="callout panel">
+      <div class="callout__dot" aria-hidden="true"></div>
+      <div>
+        <p class="callout__title">ALPHA note</p>
+        <p class="callout__text">
+          Platform support is evolving. Linux, Windows, and macOS all work differently, so expect
+          rough edges while the workflow stabilizes.
+        </p>
+      </div>
     </div>
   </Section>
 
   <Divider />
 
   <Section id="install" label="Step 1" title="Install the Plugin">
-    <div class="steps">
-      <Step
-        number={1}
-        title="Download the ZIP"
-        text='Go to <a href="https://github.com/BlenderKit/blenderkit-godot/releases" target="_blank" rel="noopener">GitHub Releases</a> and download <code>blenderkit-godot-vX.Y.Z.zip</code>'
-      />
-      <Step
-        number={2}
-        title="Extract into your Godot project root"
-        text='Unzip the archive into the folder that contains your <code>project.godot</code> file. The <code>addons/blenderkit/</code> folder must end up at the project root.'
-      />
-    </div>
+    <div class="split">
+      <div class="split__main">
+        <div class="steps">
+          <Step
+            number={1}
+            title="Download the ZIP"
+            text='Go to <a href="https://github.com/BlenderKit/blenderkit-godot/releases" target="_blank" rel="noopener">GitHub Releases</a> and download <code>blenderkit-godot-vX.Y.Z.zip</code>'
+          />
+          <Step
+            number={2}
+            title="Extract into your Godot project root"
+            text='Unzip the archive into the folder that contains your <code>project.godot</code> file. The <code>addons/blenderkit/</code> folder must end up at the project root.'
+          />
+        </div>
 
-    <PlaceholderPanel label="Screenshot: file extraction placeholder" />
+        <div class="tip-row">
+          <div class="mini-tip panel">
+            <p class="mini-tip__label">Expected path</p>
+            <p class="mini-tip__text"><code>your-project/addons/blenderkit/</code></p>
+          </div>
+          <div class="mini-tip panel">
+            <p class="mini-tip__label">Check</p>
+            <p
+              class="mini-tip__text"
+              set:html={stylizeBrands(
+                'If Godot cannot see the plugin, verify you extracted to the project root.'
+              )}
+            />
+          </div>
+        </div>
+      </div>
+
+      <div class="split__aside">
+        <PlaceholderPanel label="Screenshot: file extraction placeholder" height="17rem" />
+      </div>
+    </div>
   </Section>
 
   <Divider />
 
   <Section id="enable" label="Step 2" title="Enable the Plugin">
-    <div class="steps">
-      <Step
-        number={1}
-        title="Open Project Settings"
-        text="In the Godot Editor menu bar, go to <strong>Project → Project Settings…</strong> then click the <strong>Plugins</strong> tab."
-      />
-      <Step
-        number={2}
-        title="Enable BlenderKit"
-        text="Find <strong>BlenderKit</strong> in the plugin list and check the <strong>Enabled</strong> checkbox."
-      />
-      <Step
-        number={3}
-        title="BlenderKit tab appears"
-        text="A new <strong>BlenderKit</strong> tab will appear in the right dock panel next to <em>Inspector</em>. You'll also see <code>BlenderKit:</code> messages in the editor Output."
-      />
-    </div>
+    <div class="split">
+      <div class="split__main">
+        <div class="steps">
+          <Step
+            number={1}
+            title="Open Project Settings"
+            text="In the Godot Editor menu bar, go to <strong>Project → Project Settings…</strong> then click the <strong>Plugins</strong> tab."
+          />
+          <Step
+            number={2}
+            title="Enable BlenderKit"
+            text="Find <strong>BlenderKit</strong> in the plugin list and check the <strong>Enabled</strong> checkbox."
+          />
+          <Step
+            number={3}
+            title="BlenderKit tab appears"
+            text="A new <strong>BlenderKit</strong> tab will appear in the right dock panel next to <em>Inspector</em>. You'll also see <code>BlenderKit:</code> messages in the editor Output."
+          />
+        </div>
+      </div>
 
-    <PlaceholderPanel label="Screenshot: Godot plugin settings placeholder" />
+      <div class="split__aside">
+        <PlaceholderPanel label="Screenshot: Godot plugin settings placeholder" height="18rem" />
+        <div class="mini-tip panel">
+          <p class="mini-tip__label">Visible confirmation</p>
+          <p class="mini-tip__text">
+            Look for the right-dock tab and output log messages before testing the browser workflow.
+          </p>
+        </div>
+      </div>
+    </div>
   </Section>
 
   <Divider />
 
   <Section id="use" label="Step 3" title="Use the Plugin">
-    <div class="steps">
-      <Step
-        number={1}
-        title="Browse BlenderKit.com"
-        text='Open <a href="https://blenderkit.com" target="_blank" rel="noopener">BlenderKit.com</a> in your web browser and browse the asset gallery.'
-      />
-      <Step
-        number={2}
-        title='Click "Send to Godot"'
-        text='On any asset page, click the <strong>Send to Godot</strong> button. The plugin handles the rest automatically.'
-      />
-      <Step
-        number={3}
-        title="Asset appears in your project"
-        text='The asset downloads into <code>bk_assets/</code> in your Godot project root, organized by type (models, materials, etc.). Godot auto-imports it.'
-      />
+    <div class="split split--wide">
+      <div class="split__main">
+        <div class="steps">
+          <Step
+            number={1}
+            title="Browse BlenderKit.com"
+            text='Open <a href="https://blenderkit.com" target="_blank" rel="noopener">BlenderKit.com</a> in your web browser and browse the asset gallery.'
+          />
+          <Step
+            number={2}
+            title='Click "Send to Godot"'
+            text='On any asset page, click the <strong>Send to Godot</strong> button. The plugin handles the rest automatically.'
+          />
+          <Step
+            number={3}
+            title="Asset appears in your project (choose import mode)"
+            text='The asset downloads into <code>bk_assets/</code> in your Godot project root, organized by type (models, materials, etc.). Choose one of the import options below.'
+          />
+          <div class="import-options panel" aria-label="Import options">
+            <p class="import-options__intro">
+              Pick the workflow that matches your project:
+            </p>
+            <div class="import-options__list">
+              <div class="import-options__item">
+                <span class="import-options__badge" aria-hidden="true">A</span>
+                <div>
+                  <p class="import-options__title"><span class="brand-godot">Godot</span> auto-import <span class="import-options__note">(unreliable ATM)</span></p>
+                  <p class="import-options__text">
+                    Leave out <code>.gdignore</code> and let Godot auto-import the assets.
+                  </p>
+                </div>
+              </div>
+              <div class="import-options__item">
+                <span class="import-options__badge" aria-hidden="true">B</span>
+                <div>
+                  <p class="import-options__title">Custom import pipeline</p>
+                  <p class="import-options__text">
+                    Add <code>.gdignore</code> in the asset folder
+                    (`bk_assets/.gdignore`) and process the downloaded files
+                    yourself.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel mono-panel file-tree">
+          <div class="mono-panel__title">Example project structure after download</div>
+          <pre class="file-tree__body"><span class="file-tree__folder">bk_assets</span>
+├── <span class="file-tree__folder">materials</span>
+│   └── <span class="file-tree__folder">stylized-wooden-_42daf872-0c07-4f9f-bd51-2d741043096b</span>
+│       └── <span class="file-tree__asset">stylized-wooden-floor_2K_724059e9-51b8-4d19-8088-3a11745347a2.blend</span>
+└── <span class="file-tree__folder">models</span>
+    ├── <span class="file-tree__folder">19th-century-pap_6c28bfad-6678-4e85-abbc-41b36c436c96</span>
+    │   └── <span class="file-tree__asset">19th-century-paper-clutter-waste_2K_2e96ac1b-aae0-4c49-b352-6553f693f841.blend</span>
+    └── <span class="file-tree__folder">wooden-lamp_84286bab-7077-4bb8-a83f-f035c71e9885</span>
+        └── <span class="file-tree__asset">wooden-lamp_e6458d96-fe9f-4b4d-a164-c7d61974be86.blend</span></pre>
+        </div>
+      </div>
+
+      <div class="split__aside">
+        <PlaceholderPanel kind="video" height="16rem" label="Demo video / screenshot placeholder" />
+        <div class="mini-tip panel">
+          <p class="mini-tip__label">Import options</p>
+          <p
+            class="mini-tip__text"
+            set:html={stylizeBrands(
+              'Assets land in <code>bk_assets/</code>. <strong>A)</strong> Godot auto-import (unreliable ATM), or <strong>B)</strong> custom pipeline with <code>.gdignore</code>.'
+            )}
+          />
+        </div>
+      </div>
     </div>
 
-    <div class="panel mono-panel file-tree">
-      <div class="mono-panel__title">Example project structure after download</div>
-      <div><span class="file-tree__folder">bk_assets/</span></div>
-      <div class="file-tree__indent-1">├─ <span class="file-tree__folder">materials/</span></div>
-      <div class="file-tree__indent-2">│  └─ stylized-wooden-floor_42daf872/</div>
-      <div class="file-tree__indent-3">└─ stylized-wooden-floor_2K_724059e9.blend</div>
-      <div class="file-tree__indent-1">└─ <span class="file-tree__folder">models/</span></div>
-      <div class="file-tree__indent-2">   ├─ 19th-century-paper-clutter_6c28bfad/</div>
-      <div class="file-tree__indent-3">   │  └─ 19th-century-paper-clutter_2K_2e96ac1b.blend</div>
-      <div class="file-tree__indent-2">   └─ wooden-lamp_84286bab/</div>
-      <div class="file-tree__indent-3">      └─ wooden-lamp_e6458d96.blend</div>
+    <div class="final-cta panel">
+      <div>
+        <p class="final-cta__label">Next up</p>
+        <h3 class="final-cta__title">Add real screenshots and a short 20-second demo clip.</h3>
+        <p class="final-cta__text">
+          The structure is ready for production content. Replace placeholders with editor UI
+          screenshots and a real end-to-end import example.
+        </p>
+      </div>
+      <a
+        class="final-cta__link"
+        href="https://github.com/BlenderKit/blenderkit-godot/issues"
+        target="_blank"
+        rel="noopener"
+      >
+        Track issues on GitHub
+      </a>
     </div>
-
-    <PlaceholderPanel kind="video" height="16rem" label="Demo video / screenshot placeholder" />
   </Section>
 </Base>
 
 <style>
   .requirements__intro {
-    margin: 0 0 1.5rem;
+    margin: 0 0 1.15rem;
     color: var(--color-muted);
     font-size: 0.95rem;
-    line-height: 1.6;
+    line-height: 1.65;
+    max-width: 62ch;
   }
 
-  .requirements__list {
+  .requirements__grid {
     display: grid;
-    gap: 0.75rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.8rem;
   }
 
-  .requirements__row {
-    display: flex;
-    align-items: baseline;
-    gap: 1.25rem;
-    padding: 1rem 1.25rem;
+  .requirements__card {
+    display: grid;
+    gap: 0.45rem;
+    padding: 1rem 1.05rem;
+    box-shadow: none;
+    background: rgba(255, 255, 255, 0.015);
   }
 
   .requirements__label {
-    min-width: 9rem;
-    flex-shrink: 0;
-    color: var(--color-text);
-    font-size: 0.9rem;
-    font-weight: 600;
+    color: rgba(255, 255, 255, 0.86);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
   }
 
   .requirements__value {
     color: var(--color-muted);
+    font-size: 0.92rem;
+    line-height: 1.45;
+  }
+
+  .callout {
+    margin-top: 0.95rem;
+    padding: 0.95rem 1rem;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.75rem;
+    align-items: start;
+    box-shadow: none;
+    background: rgba(255, 255, 255, 0.015);
+  }
+
+  .callout__dot {
+    width: 0.6rem;
+    height: 0.6rem;
+    margin-top: 0.35rem;
+    border-radius: 50%;
+    background: var(--color-accent);
+    box-shadow: 0 0 0 4px rgba(71, 140, 191, 0.12);
+  }
+
+  .callout__title {
+    margin: 0 0 0.25rem;
+    color: var(--color-text);
     font-size: 0.9rem;
+    font-weight: 700;
+  }
+
+  .callout__text {
+    margin: 0;
+    color: var(--color-muted);
+    font-size: 0.88rem;
+    line-height: 1.55;
+  }
+
+  .split {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(280px, 0.9fr);
+    gap: 1rem;
+    align-items: start;
+  }
+
+  .split--wide {
+    grid-template-columns: minmax(0, 1.15fr) minmax(280px, 0.85fr);
+  }
+
+  .split__main,
+  .split__aside {
+    display: grid;
+    gap: 0.9rem;
   }
 
   .steps {
     display: grid;
-    gap: 1rem;
-    margin-bottom: 2.5rem;
+    gap: 0.75rem;
+  }
+
+  .tip-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+
+  .import-options {
+    padding: 0.95rem 1rem;
+    box-shadow: none;
+    background: rgba(255, 255, 255, 0.015);
+  }
+
+  .import-options__intro {
+    margin: 0 0 0.7rem;
+    color: rgba(255, 255, 255, 0.86);
+    font-size: 0.84rem;
+    font-weight: 600;
+  }
+
+  .import-options__list {
+    display: grid;
+    gap: 0.65rem;
+  }
+
+  .import-options__item {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.7rem;
+    align-items: start;
+    padding: 0.75rem;
+    border-radius: 0.8rem;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(255, 255, 255, 0.01);
+  }
+
+  .import-options__badge {
+    width: 1.45rem;
+    height: 1.45rem;
+    display: grid;
+    place-items: center;
+    border-radius: 999px;
+    border: 1px solid rgba(71, 140, 191, 0.35);
+    background: rgba(71, 140, 191, 0.12);
+    color: #d6ecfb;
+    font-size: 0.72rem;
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  .import-options__title {
+    margin: 0 0 0.2rem;
+    color: var(--color-text);
+    font-size: 0.86rem;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+
+  .import-options__note {
+    color: var(--color-muted);
+    font-weight: 400;
+  }
+
+  .import-options__text {
+    margin: 0;
+    color: var(--color-muted);
+    font-size: 0.84rem;
+    line-height: 1.45;
+  }
+
+  .import-options__title code,
+  .import-options__text code {
+    padding: 0.1em 0.4em;
+    border-radius: 0.35rem;
+    border: 1px solid rgba(255, 255, 255, 0.11);
+    background: rgba(255, 255, 255, 0.02);
+    color: var(--color-text);
+  }
+
+  .mini-tip {
+    padding: 0.9rem 0.95rem;
+    box-shadow: none;
+    background: rgba(255, 255, 255, 0.015);
+  }
+
+  .mini-tip__label {
+    margin: 0 0 0.3rem;
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .mini-tip__text {
+    margin: 0;
+    color: var(--color-muted);
+    font-size: 0.86rem;
+    line-height: 1.5;
+  }
+
+  .mini-tip__text code {
+    padding: 0.1em 0.4em;
+    border-radius: 0.35rem;
+    border: 1px solid rgba(255, 255, 255, 0.11);
+    background: rgba(255, 255, 255, 0.02);
+    color: var(--color-text);
   }
 
   .file-tree {
-    margin-bottom: 1.5rem;
+    margin: 0;
+    border-radius: var(--radius-lg);
+    border-color: rgba(255, 255, 255, 0.08);
+    background: rgba(255, 255, 255, 0.01);
+    overflow-x: auto;
   }
 
   .file-tree__folder {
     color: var(--color-success);
+    font-weight: 500;
   }
 
-  .file-tree__indent-1 {
-    padding-left: 1.25rem;
+  .file-tree__asset {
+    color: var(--color-blenderkit);
+    font-weight: 500;
   }
 
-  .file-tree__indent-2 {
-    padding-left: 2.5rem;
+  .file-tree__body {
+    margin: 0;
+    font: inherit;
+    line-height: inherit;
+    color: inherit;
+    white-space: pre;
   }
 
-  .file-tree__indent-3 {
-    padding-left: 3.75rem;
+  .final-cta {
+    margin-top: 1rem;
+    padding: 1.15rem;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    border-color: rgba(71, 140, 191, 0.16);
+    background: rgba(255, 255, 255, 0.015);
+    box-shadow: none;
+  }
+
+  .final-cta__label {
+    margin: 0 0 0.35rem;
+    color: #b8dbf4;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .final-cta__title {
+    margin: 0;
+    color: var(--color-text);
+    font-size: 1.1rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  .final-cta__text {
+    margin: 0.45rem 0 0;
+    color: var(--color-muted);
+    font-size: 0.88rem;
+    line-height: 1.55;
+    max-width: 60ch;
+  }
+
+  .final-cta__link {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.5rem;
+    padding: 0.6rem 0.85rem;
+    border-radius: 0.75rem;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.03);
+    color: var(--color-text);
+    text-decoration: none;
+    font-size: 0.88rem;
+    font-weight: 600;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+  }
+
+  .final-cta__link:hover {
+    border-color: rgba(255, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.05);
+  }
+
+  @media (max-width: 960px) {
+    .split,
+    .split--wide {
+      grid-template-columns: 1fr;
+    }
+
+    .tip-row {
+      grid-template-columns: 1fr;
+    }
+
+    .final-cta {
+      flex-direction: column;
+    }
+
+    .final-cta__link {
+      width: 100%;
+    }
   }
 
   @media (max-width: 720px) {
-    .requirements__row {
-      align-items: flex-start;
-      flex-direction: column;
-      gap: 0.35rem;
-    }
-
-    .requirements__label {
-      min-width: 0;
+    .requirements__grid {
+      grid-template-columns: 1fr;
     }
 
     .file-tree {
-      padding: 1.25rem;
-      overflow-x: auto;
+      padding: 1rem;
     }
   }
 </style>

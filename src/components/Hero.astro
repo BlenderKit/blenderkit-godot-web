@@ -1,139 +1,218 @@
+---
+const base = import.meta.env.BASE_URL;
+const withBase = (path: string) => `${base.replace(/\/$/, '')}/${path.replace(/^\//, '')}`;
+const logoSrc = withBase('/logo/blenderkit-logo-hexa_pure.svg');
+---
+
 <section class="hero">
-  <div class="hero__inner">
-    <div class="hero__logo-shell panel" aria-hidden="true">
-      <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <rect width="40" height="40" rx="8" fill="#ff6600" fill-opacity="0.15"/>
-        <text x="8" y="29" font-family="system-ui,sans-serif" font-size="26" font-weight="800" fill="#ff6600">B</text>
-        <circle cx="29" cy="27" r="7" fill="#478cbf" fill-opacity="0.9"/>
-        <text x="25.5" y="31.5" font-family="system-ui,sans-serif" font-size="11" font-weight="700" fill="#fff">G</text>
-      </svg>
-    </div>
+  <div class="container">
+    <div class="hero__grid">
+      <div class="hero__content">
+        <h1 class="hero__title">
+          Send <span class="hero__title-accent brand-blenderkit">BlenderKit</span> assets into
+          <span class="brand-godot">Godot</span> in one click.
+        </h1>
 
-    <p class="hero__status">alpha · experimental</p>
+        <p class="hero__subtitle">
+          A lightweight bridge between <span class="brand-blenderkit">BlenderKit</span>.com and
+          your <span class="brand-godot">Godot</span> project. Browse on the web, click
+          <strong>Send to <span class="brand-godot">Godot</span></strong>, and let the plugin
+          import assets directly into
+          <code>bk_assets/</code>.
+        </p>
 
-    <h1 class="hero__title">
-      <span class="hero__title-accent">BlenderKit</span> for Godot
-    </h1>
+        <div class="hero__actions">
+          <a
+            href="https://github.com/BlenderKit/blenderkit-godot/releases"
+            target="_blank"
+            rel="noopener"
+            class="hero__button hero__button--primary"
+          >
+            Download latest release
+          </a>
+          <a
+            href="https://github.com/BlenderKit/blenderkit-godot"
+            target="_blank"
+            rel="noopener"
+            class="hero__button hero__button--secondary"
+          >
+            View GitHub repo
+          </a>
+        </div>
 
-    <p class="hero__subtitle">
-      Download assets from BlenderKit.com directly into your Godot project —
-      one click, no manual export.
-    </p>
+        <p class="hero__status">
+          Status: <strong>ALPHA</strong> <span class="hero__status-emoji" aria-hidden="true">🧪</span>
+        </p>
+      </div>
 
-    <div class="hero__actions">
-      <a
-        href="https://github.com/BlenderKit/blenderkit-godot/releases"
-        target="_blank"
-        rel="noopener"
-        class="hero__button hero__button--primary"
-      >
-        Download Latest Release ↓
-      </a>
-      <a
-        href="https://github.com/BlenderKit/blenderkit-godot"
-        target="_blank"
-        rel="noopener"
-        class="hero__button hero__button--secondary"
-      >
-        View on GitHub
-      </a>
-    </div>
+      <aside class="hero__aside">
+        <div class="hero__preview panel">
+          <div class="hero__preview-head">
+            <div class="hero__preview-brand">
+              <div class="hero__logo-chip">
+                <img src={logoSrc} alt="" width="22" height="22" />
+              </div>
+              <div>
+                <p class="hero__preview-title">
+                  <span class="brand-blenderkit">BlenderKit</span> →
+                  <span class="brand-godot">Godot</span>
+                </p>
+                <p class="hero__preview-subtitle">Web to editor pipeline</p>
+              </div>
+            </div>
+          </div>
 
-    <div class="hero__diagram panel mono-panel">
-      <div class="mono-panel__title">How it works</div>
-      <div>
-        <span class="hero__accent">BlenderKit.com</span>
-        <span> (browser)</span>
-      </div>
-      <div class="hero__indent-1">
-        └─ <span>click "Send to Godot"</span>
-      </div>
-      <div class="hero__indent-2">
-        └─ <span class="hero__info">BlenderKit Client</span>
-        <span> (local daemon)</span>
-      </div>
-      <div class="hero__indent-3">
-        └─ <span class="hero__text">downloads asset → </span>
-        <span class="hero__success">bk_assets/</span>
-        <span> in Godot project</span>
-      </div>
-      <div class="hero__indent-4">
-        └─ <span class="hero__info">Godot Editor</span>
-        <span> auto-imports</span>
-      </div>
+          <div class="hero__flow panel mono-panel">
+            <div class="mono-panel__title">Import Flow</div>
+            <div class="hero__flow-sequence" aria-label="Import flow sequence">
+              <div class="hero__flow-step">
+                <span class="hero__flow-step-badge" aria-hidden="true">1</span>
+                <span class="hero__flow-step-copy">
+                  <span class="hero__flow-step-title">
+                    <span class="hero__accent">BlenderKit</span>.com (browser):
+                  </span>
+                  <span class="hero__flow-step-subline">
+                    Select an asset and click <strong>Get this model</strong>
+                  </span>
+                  <span class="hero__flow-step-subline">
+                    Click <strong>Send to <span class="brand-godot">Godot</span></strong> button
+                  </span>
+                </span>
+              </div>
+              <div class="hero__flow-step">
+                <span class="hero__flow-step-badge" aria-hidden="true">2</span>
+                <span class="hero__flow-step-copy">
+                  <span class="hero__flow-step-title">
+                    <span class="brand-blenderkit">BlenderKit</span> Client (local daemon)
+                  </span>
+                  <span class="hero__flow-step-subline">
+                    Download asset → <span class="hero__success">bk_assets/</span>
+                  </span>
+                </span>
+              </div>
+              <div class="hero__flow-step">
+                <span class="hero__flow-step-badge" aria-hidden="true">3</span>
+                <span class="hero__flow-step-copy">
+                  <span class="hero__flow-step-title">Godot Import</span>
+                  <span class="hero__flow-step-choices" aria-label="Godot import options">
+                    <span class="hero__flow-step-subline hero__flow-step-subline--choice">
+                      <span class="hero__flow-choice-key" aria-hidden="true">A)</span>
+                      <span>
+                        <span class="brand-godot">Godot</span> auto-import
+                        <span class="hero__flow-note">(unreliable ATM)</span>
+                      </span>
+                    </span>
+                    <span class="hero__flow-step-subline hero__flow-step-subline--choice">
+                      <span class="hero__flow-choice-key" aria-hidden="true">B)</span>
+                      <span>Custom pipeline with <code>.gdignore</code></span>
+                    </span>
+                  </span>
+                </span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </aside>
     </div>
   </div>
 </section>
 
 <style>
   .hero {
-    padding: 5rem 1.5rem 4rem;
-    text-align: center;
+    padding: 3.2rem 0 2.4rem;
   }
 
-  .hero__inner {
-    max-width: 800px;
-    margin: 0 auto;
-  }
-
-  .hero__logo-shell {
-    width: 5rem;
-    height: 5rem;
-    margin: 0 auto 2rem;
+  .hero__grid {
     display: grid;
-    place-items: center;
-    border-radius: 1rem;
+    grid-template-columns: minmax(0, 1.05fr) minmax(300px, 0.95fr);
+    gap: 1.5rem;
+    align-items: start;
   }
 
   .hero__status {
-    display: inline-block;
-    margin: 0 0 1.25rem;
-    padding: 0.2rem 0.75rem;
-    border: 1px solid var(--color-border);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin: 0;
+    padding: 0.45rem 0.85rem;
+    border: 1px solid rgba(255, 255, 255, 0.12);
     border-radius: 9999px;
-    background: var(--color-surface);
-    color: var(--color-muted);
-    font-size: 0.75rem;
-    font-weight: 500;
+    background: rgba(255, 255, 255, 0.03);
+    color: rgba(255, 255, 255, 0.82);
+    font-family: var(--font-family-mono);
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1.2;
+  }
+
+  .hero__status strong {
+    color: var(--color-text);
+    font-weight: 700;
+  }
+
+  .hero__status-emoji {
+    display: inline-block;
+    line-height: 1;
+    transform: translateY(-0.02em);
   }
 
   .hero__title {
-    margin: 0 0 1rem;
+    margin: 0 0 1.05rem;
     color: var(--color-text);
-    font-size: clamp(2rem, 5vw, 3.25rem);
+    font-size: clamp(2rem, 5vw, 3.55rem);
     font-weight: 800;
-    letter-spacing: -0.03em;
-    line-height: 1.15;
+    letter-spacing: -0.04em;
+    line-height: 1.05;
+    max-width: 13ch;
   }
 
   .hero__title-accent {
-    color: var(--color-accent);
+    color: var(--color-blenderkit);
   }
 
   .hero__subtitle {
-    max-width: 560px;
-    margin: 0 auto 2.5rem;
+    max-width: 56ch;
+    margin: 0 0 1.65rem;
     color: var(--color-muted);
-    font-size: clamp(1rem, 2.5vw, 1.25rem);
+    font-size: clamp(1rem, 2vw, 1.08rem);
     line-height: 1.6;
+  }
+
+  .hero__subtitle strong {
+    color: var(--color-text);
+    font-weight: 700;
+  }
+
+  .hero__subtitle code {
+    padding: 0.1em 0.4em;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 0.35rem;
+    background: rgba(255, 255, 255, 0.03);
+    color: var(--color-text);
+    font-size: 0.9em;
   }
 
   .hero__actions {
     display: flex;
     flex-wrap: wrap;
-    justify-content: center;
-    gap: 1rem;
-    margin-bottom: 4rem;
+    gap: 0.75rem;
+    margin-bottom: 1.2rem;
   }
 
   .hero__button {
-    display: inline-block;
-    padding: 0.75rem 1.75rem;
-    border-radius: 0.5rem;
-    font-size: 0.95rem;
-    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.75rem;
+    padding: 0.65rem 1rem;
+    border: 1px solid transparent;
+    border-radius: 0.8rem;
+    font-size: 0.92rem;
+    font-weight: 700;
     text-decoration: none;
-    transition: background-color 0.15s, border-color 0.15s;
+    transition: background-color 0.18s ease, border-color 0.18s ease;
   }
 
   .hero__button--primary {
@@ -146,22 +225,173 @@
   }
 
   .hero__button--secondary {
-    border: 1px solid var(--color-border);
-    background: var(--color-surface);
+    border-color: rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.03);
     color: var(--color-text);
   }
 
   .hero__button--secondary:hover {
-    border-color: var(--color-muted);
+    border-color: rgba(255, 255, 255, 0.22);
+    background: rgba(255, 255, 255, 0.05);
   }
 
-  .hero__diagram {
-    padding: 1.75rem 2rem;
+  .hero__aside {
+    display: grid;
+    gap: 0.9rem;
+  }
+
+  .hero__preview {
+    padding: 1rem;
+    border-radius: var(--radius-lg);
+    background: var(--color-bg-elevated);
+  }
+
+  .hero__preview-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 0.9rem;
+  }
+
+  .hero__preview-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-width: 0;
+  }
+
+  .hero__logo-chip {
+    width: 2.1rem;
+    height: 2.1rem;
+    display: grid;
+    place-items: center;
+    border-radius: 0.7rem;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    flex-shrink: 0;
+  }
+
+  .hero__preview-title {
+    margin: 0;
+    color: var(--color-text);
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  .hero__preview-subtitle {
+    margin: 0.15rem 0 0;
+    color: var(--color-muted);
+    font-size: 0.78rem;
+  }
+
+  .hero__preview-pill {
+    padding: 0.28rem 0.55rem;
+    border-radius: 999px;
+    background: var(--color-accent-soft);
+    color: #b8dbf4;
+    border: 1px solid rgba(71, 140, 191, 0.26);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .hero__flow {
+    padding: 1rem 1.1rem;
+    border-radius: 0.9rem;
+    border-color: rgba(255, 255, 255, 0.08);
+    box-shadow: none;
     text-align: left;
+    margin: 0;
+    background: rgba(255, 255, 255, 0.01);
+  }
+
+  .hero__flow-sequence {
+    display: grid;
+    gap: 0.45rem;
+  }
+
+  .hero__flow-step {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.55rem;
+    align-items: start;
+    padding: 0.3rem 0.35rem;
+    border-radius: 0.55rem;
+    background: rgba(255, 255, 255, 0.01);
+    line-height: 1.45;
+  }
+
+  .hero__flow-step-copy {
+    display: grid;
+    gap: 0.08rem;
+    min-width: 0;
+  }
+
+  .hero__flow-step-title {
+    color: var(--color-text);
+  }
+
+  .hero__flow-step-subline {
+    color: var(--color-muted);
+  }
+
+  .hero__flow-step-choices {
+    display: grid;
+    gap: 0.08rem;
+  }
+
+  .hero__flow-step-subline--choice {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.4rem;
+    align-items: start;
+  }
+
+  .hero__flow-choice-key {
+    min-width: 0.95rem;
+    color: #b8dbf4;
+    font-weight: 700;
+    line-height: 1.45;
+  }
+
+  .hero__flow-step-subline strong {
+    color: var(--color-text);
+    font-weight: 700;
+  }
+
+  .hero__flow-step-badge {
+    width: 1.15rem;
+    height: 1.15rem;
+    display: grid;
+    place-items: center;
+    margin-top: 0.05rem;
+    border-radius: 999px;
+    border: 1px solid rgba(71, 140, 191, 0.28);
+    background: rgba(71, 140, 191, 0.08);
+    color: #b8dbf4;
+    font-size: 0.62rem;
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  .hero__flow-note {
+    color: var(--color-muted);
+  }
+
+  .hero__flow code {
+    padding: 0.08em 0.35em;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 0.35rem;
+    background: rgba(255, 255, 255, 0.02);
+    color: var(--color-text);
+    font-size: 0.92em;
   }
 
   .hero__accent {
-    color: var(--color-accent);
+    color: var(--color-blenderkit);
   }
 
   .hero__info {
@@ -176,46 +406,39 @@
     color: var(--color-text);
   }
 
-  .hero__indent-1 {
-    padding-left: 1rem;
-  }
+  @media (max-width: 980px) {
+    .hero {
+      padding-top: 2.25rem;
+    }
 
-  .hero__indent-2 {
-    padding-left: 2rem;
-  }
+    .hero__grid {
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
 
-  .hero__indent-3 {
-    padding-left: 3rem;
-  }
+    .hero__title {
+      max-width: 16ch;
+    }
 
-  .hero__indent-4 {
-    padding-left: 4rem;
   }
 
   @media (max-width: 640px) {
-    .hero {
-      padding-top: 4rem;
+    .hero__title {
+      line-height: 1.08;
     }
 
-    .hero__diagram {
-      padding: 1.25rem;
-      font-size: 0.75rem;
+    .hero__actions {
+      flex-direction: column;
+      align-items: stretch;
     }
 
-    .hero__indent-1 {
-      padding-left: 0.75rem;
+    .hero__button {
+      width: 100%;
     }
 
-    .hero__indent-2 {
-      padding-left: 1.5rem;
-    }
-
-    .hero__indent-3 {
-      padding-left: 2.25rem;
-    }
-
-    .hero__indent-4 {
-      padding-left: 3rem;
+    .hero__flow {
+      font-size: 0.72rem;
+      overflow-x: clip;
     }
   }
 </style>
