@@ -1,0 +1,102 @@
+---
+export interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = 'BlenderKit for Godot',
+  description = 'Download assets from BlenderKit.com directly into your Godot project',
+} = Astro.props;
+
+const base = import.meta.env.BASE_URL;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <!-- Nav -->
+    <nav
+      style="position:sticky;top:0;z-index:50;background-color:#111114;border-bottom:1px solid #2a2a30;"
+    >
+      <div
+        style="max-width:1100px;margin:0 auto;padding:0 1.5rem;display:flex;align-items:center;justify-content:space-between;height:3.5rem;"
+      >
+        <a
+          href="#"
+          style="font-weight:700;font-size:1.1rem;color:#e8e8ea;text-decoration:none;letter-spacing:-0.01em;"
+        >
+          <span style="color:#ff6600;">BlenderKit</span> for Godot
+        </a>
+        <div style="display:flex;gap:1.75rem;align-items:center;">
+          <a href="#requirements" style="color:#9898a0;text-decoration:none;font-size:0.9rem;font-weight:500;" onmouseover="this.style.color='#e8e8ea'" onmouseout="this.style.color='#9898a0'">Requirements</a>
+          <a href="#install" style="color:#9898a0;text-decoration:none;font-size:0.9rem;font-weight:500;" onmouseover="this.style.color='#e8e8ea'" onmouseout="this.style.color='#9898a0'">Install</a>
+          <a href="#enable" style="color:#9898a0;text-decoration:none;font-size:0.9rem;font-weight:500;" onmouseover="this.style.color='#e8e8ea'" onmouseout="this.style.color='#9898a0'">Enable</a>
+          <a href="#use" style="color:#9898a0;text-decoration:none;font-size:0.9rem;font-weight:500;" onmouseover="this.style.color='#e8e8ea'" onmouseout="this.style.color='#9898a0'">Use</a>
+          <a
+            href="https://github.com/BlenderKit/blenderkit-godot"
+            target="_blank"
+            rel="noopener"
+            style="color:#9898a0;text-decoration:none;font-size:0.9rem;font-weight:500;"
+            onmouseover="this.style.color='#e8e8ea'" onmouseout="this.style.color='#9898a0'"
+          >GitHub</a>
+        </div>
+      </div>
+    </nav>
+
+    <main>
+      <slot />
+    </main>
+
+    <!-- Footer -->
+    <footer style="border-top:1px solid #2a2a30;padding:2.5rem 1.5rem;margin-top:5rem;">
+      <div
+        style="max-width:1100px;margin:0 auto;display:flex;flex-wrap:wrap;gap:1.5rem;align-items:center;justify-content:space-between;"
+      >
+        <span style="color:#9898a0;font-size:0.875rem;">
+          &copy; {new Date().getFullYear()} BlenderKit. Free and Open Source under GPLv2.
+        </span>
+        <div style="display:flex;gap:1.5rem;">
+          <a
+            href="https://github.com/BlenderKit/blenderkit-godot"
+            target="_blank"
+            rel="noopener"
+            style="color:#9898a0;text-decoration:none;font-size:0.875rem;"
+            onmouseover="this.style.color='#ff6600'" onmouseout="this.style.color='#9898a0'"
+          >GitHub Repo</a>
+          <a
+            href="https://blenderkit.com"
+            target="_blank"
+            rel="noopener"
+            style="color:#9898a0;text-decoration:none;font-size:0.875rem;"
+            onmouseover="this.style.color='#ff6600'" onmouseout="this.style.color='#9898a0'"
+          >BlenderKit.com</a>
+          <a
+            href="https://github.com/BlenderKit/blenderkit-godot/blob/main/LICENSE"
+            target="_blank"
+            rel="noopener"
+            style="color:#9898a0;text-decoration:none;font-size:0.875rem;"
+            onmouseover="this.style.color='#ff6600'" onmouseout="this.style.color='#9898a0'"
+          >License (GPLv2)</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
+
+<style is:global>
+  @import '../styles/global.css';
+</style>

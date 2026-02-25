@@ -1,0 +1,23 @@
+---
+export interface Props {
+  number: number;
+  title: string;
+  text: string;
+}
+
+const { number, title, text } = Astro.props;
+---
+
+<div
+  style="display:flex;gap:1.25rem;padding:1.5rem;background-color:#1a1a1f;border:1px solid #2a2a30;border-radius:0.75rem;"
+>
+  <div
+    style="flex-shrink:0;width:2.25rem;height:2.25rem;border-radius:50%;background-color:#ff6600;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:0.9rem;color:#fff;"
+  >
+    {number}
+  </div>
+  <div>
+    <h3 style="font-size:1rem;font-weight:600;color:#e8e8ea;margin:0 0 0.4rem;">{title}</h3>
+    <p style="font-size:0.9rem;color:#9898a0;margin:0;line-height:1.6;" set:html={text} />
+  </div>
+</div>
