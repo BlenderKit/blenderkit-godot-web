@@ -9,15 +9,77 @@ const { number, title, text } = Astro.props;
 ---
 
 <div
-  style="display:flex;gap:1.25rem;padding:1.5rem;background-color:#1a1a1f;border:1px solid #2a2a30;border-radius:0.75rem;"
+  class="step panel"
 >
   <div
-    style="flex-shrink:0;width:2.25rem;height:2.25rem;border-radius:50%;background-color:#ff6600;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:0.9rem;color:#fff;"
+    class="step__number"
   >
     {number}
   </div>
-  <div>
-    <h3 style="font-size:1rem;font-weight:600;color:#e8e8ea;margin:0 0 0.4rem;">{title}</h3>
-    <p style="font-size:0.9rem;color:#9898a0;margin:0;line-height:1.6;" set:html={text} />
+  <div class="step__body">
+    <h3 class="step__title">{title}</h3>
+    <p class="step__text" set:html={text} />
   </div>
 </div>
+
+<style>
+  .step {
+    display: flex;
+    gap: 1.25rem;
+    padding: 1.5rem;
+  }
+
+  .step__number {
+    flex-shrink: 0;
+    width: 2.25rem;
+    height: 2.25rem;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--color-accent);
+    color: #fff;
+    font-size: 0.9rem;
+    font-weight: 700;
+  }
+
+  .step__body {
+    min-width: 0;
+  }
+
+  .step__title {
+    margin: 0 0 0.4rem;
+    color: var(--color-text);
+    font-size: 1rem;
+    font-weight: 600;
+  }
+
+  .step__text {
+    margin: 0;
+    color: var(--color-muted);
+    font-size: 0.9rem;
+    line-height: 1.6;
+  }
+
+  .step__text :global(a) {
+    color: var(--color-accent);
+    text-decoration: none;
+  }
+
+  .step__text :global(a:hover) {
+    color: var(--color-accent-hover);
+  }
+
+  .step__text :global(code) {
+    padding: 0.1em 0.4em;
+    border: 1px solid var(--color-border);
+    border-radius: 0.25rem;
+    background: var(--color-surface);
+    color: var(--color-text);
+    font-size: 0.85em;
+  }
+
+  .step__text :global(strong) {
+    color: var(--color-text);
+    font-weight: 600;
+  }
+</style>

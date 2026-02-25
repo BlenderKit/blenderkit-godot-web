@@ -3,159 +3,188 @@ import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
 import Section from '../components/Section.astro';
 import Step from '../components/Step.astro';
+import Divider from '../components/Divider.astro';
+import PlaceholderPanel from '../components/PlaceholderPanel.astro';
 
-const base = import.meta.env.BASE_URL;
+const requirements = [
+  { label: 'Godot Engine', value: '4.X' },
+  { label: 'OS', value: 'Linux, Windows, macOS (each comes with different problems)' },
+  { label: 'Architectures', value: 'x86_64, arm64' },
+  { label: 'Web browser', value: 'permission to access local network (to connect to BlenderKit Client)' },
+];
 ---
 
 <Base>
   <Hero />
 
-  <!-- Divider -->
-  <div style="max-width:1100px;margin:0 auto;padding:0 1.5rem;">
-    <hr style="border:none;border-top:1px solid #2a2a30;" />
-  </div>
+  <Divider />
 
-  <!-- Requirements -->
   <Section id="requirements" label="Before you start" title="Requirements">
-    <p style="color:#9898a0;font-size:0.95rem;margin:0 0 1.5rem;line-height:1.6;">
-      BlenderKit Godot Plugin requires:
-    </p>
-    <div style="display:grid;gap:0.75rem;">
-      {[
-        { label: 'Godot Engine', value: '4.X' },
-        { label: 'OS', value: 'Linux, Windows, macOS (each comes with different problems)' },
-        { label: 'Architectures', value: 'x86_64, arm64' },
-        { label: 'Web browser', value: 'permission to access local network (to connect to BlenderKit Client)' },
-      ].map(({ label, value }) => (
-        <div style="display:flex;gap:1.25rem;align-items:baseline;padding:1rem 1.25rem;background-color:#1a1a1f;border:1px solid #2a2a30;border-radius:0.75rem;">
-          <span style="flex-shrink:0;font-weight:600;color:#e8e8ea;font-size:0.9rem;min-width:9rem;">{label}</span>
-          <span style="color:#9898a0;font-size:0.9rem;">{value}</span>
+    <p class="requirements__intro">BlenderKit Godot Plugin requires:</p>
+    <div class="requirements__list">
+      {requirements.map(({ label, value }) => (
+        <div class="requirements__row panel">
+          <span class="requirements__label">{label}</span>
+          <span class="requirements__value">{value}</span>
         </div>
       ))}
     </div>
   </Section>
 
-  <!-- Divider -->
-  <div style="max-width:1100px;margin:0 auto;padding:0 1.5rem;">
-    <hr style="border:none;border-top:1px solid #2a2a30;" />
-  </div>
+  <Divider />
 
-  <!-- Install -->
   <Section id="install" label="Step 1" title="Install the Plugin">
-    <div style="display:grid;gap:1rem;margin-bottom:2.5rem;">
+    <div class="steps">
       <Step
         number={1}
         title="Download the ZIP"
-        text={`Go to <a href="https://github.com/BlenderKit/blenderkit-godot/releases" target="_blank" rel="noopener" style="color:#ff6600;text-decoration:none;">GitHub Releases</a> and download <code style="background:#1a1a1f;border:1px solid #2a2a30;padding:0.1em 0.4em;border-radius:0.25rem;font-size:0.85em;">blenderkit-godot-vX.Y.Z.zip</code>`}
+        text='Go to <a href="https://github.com/BlenderKit/blenderkit-godot/releases" target="_blank" rel="noopener">GitHub Releases</a> and download <code>blenderkit-godot-vX.Y.Z.zip</code>'
       />
       <Step
         number={2}
         title="Extract into your Godot project root"
-        text={`Unzip the archive into the folder that contains your <code style="background:#1a1a1f;border:1px solid #2a2a30;padding:0.1em 0.4em;border-radius:0.25rem;font-size:0.85em;">project.godot</code> file. The <code style="background:#1a1a1f;border:1px solid #2a2a30;padding:0.1em 0.4em;border-radius:0.25rem;font-size:0.85em;">addons/blenderkit/</code> folder must end up at the project root.`}
+        text='Unzip the archive into the folder that contains your <code>project.godot</code> file. The <code>addons/blenderkit/</code> folder must end up at the project root.'
       />
     </div>
 
-    <!-- Placeholder screenshot -->
-    <div
-      style="background-color:#1a1a1f;border:1px dashed #2a2a30;border-radius:0.75rem;height:14rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0.5rem;color:#9898a0;"
-    >
-      <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" xmlns="http://www.w3.org/2000/svg">
-        <rect x="3" y="3" width="18" height="18" rx="2"/>
-        <circle cx="8.5" cy="8.5" r="1.5"/>
-        <polyline points="21 15 16 10 5 21"/>
-      </svg>
-      <span style="font-size:0.8rem;">Screenshot: file extraction placeholder</span>
-    </div>
+    <PlaceholderPanel label="Screenshot: file extraction placeholder" />
   </Section>
 
-  <!-- Divider -->
-  <div style="max-width:1100px;margin:0 auto;padding:0 1.5rem;">
-    <hr style="border:none;border-top:1px solid #2a2a30;" />
-  </div>
+  <Divider />
 
-  <!-- Enable -->
   <Section id="enable" label="Step 2" title="Enable the Plugin">
-    <div style="display:grid;gap:1rem;margin-bottom:2.5rem;">
+    <div class="steps">
       <Step
         number={1}
         title="Open Project Settings"
-        text="In the Godot Editor menu bar, go to <strong style='color:#e8e8ea;'>Project → Project Settings…</strong> then click the <strong style='color:#e8e8ea;'>Plugins</strong> tab."
+        text="In the Godot Editor menu bar, go to <strong>Project → Project Settings…</strong> then click the <strong>Plugins</strong> tab."
       />
       <Step
         number={2}
         title="Enable BlenderKit"
-        text="Find <strong style='color:#e8e8ea;'>BlenderKit</strong> in the plugin list and check the <strong style='color:#e8e8ea;'>Enabled</strong> checkbox."
+        text="Find <strong>BlenderKit</strong> in the plugin list and check the <strong>Enabled</strong> checkbox."
       />
       <Step
         number={3}
         title="BlenderKit tab appears"
-        text="A new <strong style='color:#e8e8ea;'>BlenderKit</strong> tab will appear in the right dock panel next to <em>Inspector</em>. You'll also see <code style='background:#1a1a1f;border:1px solid #2a2a30;padding:0.1em 0.4em;border-radius:0.25rem;font-size:0.85em;'>BlenderKit:</code> messages in the editor Output."
+        text="A new <strong>BlenderKit</strong> tab will appear in the right dock panel next to <em>Inspector</em>. You'll also see <code>BlenderKit:</code> messages in the editor Output."
       />
     </div>
 
-    <!-- Placeholder screenshot -->
-    <div
-      style="background-color:#1a1a1f;border:1px dashed #2a2a30;border-radius:0.75rem;height:14rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0.5rem;color:#9898a0;"
-    >
-      <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" xmlns="http://www.w3.org/2000/svg">
-        <rect x="3" y="3" width="18" height="18" rx="2"/>
-        <circle cx="8.5" cy="8.5" r="1.5"/>
-        <polyline points="21 15 16 10 5 21"/>
-      </svg>
-      <span style="font-size:0.8rem;">Screenshot: Godot plugin settings placeholder</span>
-    </div>
+    <PlaceholderPanel label="Screenshot: Godot plugin settings placeholder" />
   </Section>
 
-  <!-- Divider -->
-  <div style="max-width:1100px;margin:0 auto;padding:0 1.5rem;">
-    <hr style="border:none;border-top:1px solid #2a2a30;" />
-  </div>
+  <Divider />
 
-  <!-- Use -->
   <Section id="use" label="Step 3" title="Use the Plugin">
-    <div style="display:grid;gap:1rem;margin-bottom:2.5rem;">
+    <div class="steps">
       <Step
         number={1}
         title="Browse BlenderKit.com"
-        text={`Open <a href="https://blenderkit.com" target="_blank" rel="noopener" style="color:#ff6600;text-decoration:none;">BlenderKit.com</a> in your web browser and browse the asset gallery.`}
+        text='Open <a href="https://blenderkit.com" target="_blank" rel="noopener">BlenderKit.com</a> in your web browser and browse the asset gallery.'
       />
       <Step
         number={2}
         title='Click "Send to Godot"'
-        text='On any asset page, click the <strong style="color:#e8e8ea;">Send to Godot</strong> button. The plugin handles the rest automatically.'
+        text='On any asset page, click the <strong>Send to Godot</strong> button. The plugin handles the rest automatically.'
       />
       <Step
         number={3}
         title="Asset appears in your project"
-        text={`The asset downloads into <code style="background:#1a1a1f;border:1px solid #2a2a30;padding:0.1em 0.4em;border-radius:0.25rem;font-size:0.85em;">bk_assets/</code> in your Godot project root, organized by type (models, materials, etc.). Godot auto-imports it.`}
+        text='The asset downloads into <code>bk_assets/</code> in your Godot project root, organized by type (models, materials, etc.). Godot auto-imports it.'
       />
     </div>
 
-    <!-- File tree example -->
-    <div
-      style="background-color:#1a1a1f;border:1px solid #2a2a30;border-radius:0.75rem;padding:1.5rem 1.75rem;font-family:'Courier New',Courier,monospace;font-size:0.8rem;color:#9898a0;line-height:1.8;margin-bottom:1.5rem;"
-    >
-      <div style="color:#e8e8ea;font-weight:600;margin-bottom:0.75rem;font-family:system-ui,sans-serif;font-size:0.75rem;letter-spacing:0.06em;text-transform:uppercase;">Example project structure after download</div>
-      <div><span style="color:#5fa832;">bk_assets/</span></div>
-      <div style="padding-left:1.25rem;">├─ <span style="color:#5fa832;">materials/</span></div>
-      <div style="padding-left:2.5rem;">│  └─ stylized-wooden-floor_42daf872/</div>
-      <div style="padding-left:3.75rem;">└─ stylized-wooden-floor_2K_724059e9.blend</div>
-      <div style="padding-left:1.25rem;">└─ <span style="color:#5fa832;">models/</span></div>
-      <div style="padding-left:2.5rem;">   ├─ 19th-century-paper-clutter_6c28bfad/</div>
-      <div style="padding-left:3.75rem;">   │  └─ 19th-century-paper-clutter_2K_2e96ac1b.blend</div>
-      <div style="padding-left:2.5rem;">   └─ wooden-lamp_84286bab/</div>
-      <div style="padding-left:3.75rem;">      └─ wooden-lamp_e6458d96.blend</div>
+    <div class="panel mono-panel file-tree">
+      <div class="mono-panel__title">Example project structure after download</div>
+      <div><span class="file-tree__folder">bk_assets/</span></div>
+      <div class="file-tree__indent-1">├─ <span class="file-tree__folder">materials/</span></div>
+      <div class="file-tree__indent-2">│  └─ stylized-wooden-floor_42daf872/</div>
+      <div class="file-tree__indent-3">└─ stylized-wooden-floor_2K_724059e9.blend</div>
+      <div class="file-tree__indent-1">└─ <span class="file-tree__folder">models/</span></div>
+      <div class="file-tree__indent-2">   ├─ 19th-century-paper-clutter_6c28bfad/</div>
+      <div class="file-tree__indent-3">   │  └─ 19th-century-paper-clutter_2K_2e96ac1b.blend</div>
+      <div class="file-tree__indent-2">   └─ wooden-lamp_84286bab/</div>
+      <div class="file-tree__indent-3">      └─ wooden-lamp_e6458d96.blend</div>
     </div>
 
-    <!-- Placeholder screenshot/video area -->
-    <div
-      style="background-color:#1a1a1f;border:1px dashed #2a2a30;border-radius:0.75rem;height:16rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0.5rem;color:#9898a0;"
-    >
-      <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" xmlns="http://www.w3.org/2000/svg">
-        <polygon points="5 3 19 12 5 21 5 3"/>
-      </svg>
-      <span style="font-size:0.8rem;">Demo video / screenshot placeholder</span>
-    </div>
+    <PlaceholderPanel kind="video" height="16rem" label="Demo video / screenshot placeholder" />
   </Section>
-
 </Base>
+
+<style>
+  .requirements__intro {
+    margin: 0 0 1.5rem;
+    color: var(--color-muted);
+    font-size: 0.95rem;
+    line-height: 1.6;
+  }
+
+  .requirements__list {
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .requirements__row {
+    display: flex;
+    align-items: baseline;
+    gap: 1.25rem;
+    padding: 1rem 1.25rem;
+  }
+
+  .requirements__label {
+    min-width: 9rem;
+    flex-shrink: 0;
+    color: var(--color-text);
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+
+  .requirements__value {
+    color: var(--color-muted);
+    font-size: 0.9rem;
+  }
+
+  .steps {
+    display: grid;
+    gap: 1rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .file-tree {
+    margin-bottom: 1.5rem;
+  }
+
+  .file-tree__folder {
+    color: var(--color-success);
+  }
+
+  .file-tree__indent-1 {
+    padding-left: 1.25rem;
+  }
+
+  .file-tree__indent-2 {
+    padding-left: 2.5rem;
+  }
+
+  .file-tree__indent-3 {
+    padding-left: 3.75rem;
+  }
+
+  @media (max-width: 720px) {
+    .requirements__row {
+      align-items: flex-start;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .requirements__label {
+      min-width: 0;
+    }
+
+    .file-tree {
+      padding: 1.25rem;
+      overflow-x: auto;
+    }
+  }
+</style>

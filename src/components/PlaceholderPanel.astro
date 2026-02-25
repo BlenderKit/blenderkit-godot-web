@@ -1,0 +1,47 @@
+---
+export interface Props {
+  label: string;
+  kind?: 'image' | 'video';
+  height?: string;
+}
+
+const { label, kind = 'image', height = '14rem' } = Astro.props;
+---
+
+<div
+  class="panel placeholder-panel"
+  style={`--placeholder-height:${height};`}
+>
+  {kind === 'video' ? (
+    <svg
+      class="placeholder-panel__icon"
+      width="40"
+      height="40"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.5"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+    >
+      <polygon points="5 3 19 12 5 21 5 3" />
+    </svg>
+  ) : (
+    <svg
+      class="placeholder-panel__icon"
+      width="40"
+      height="40"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.5"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+    >
+      <rect x="3" y="3" width="18" height="18" rx="2" />
+      <circle cx="8.5" cy="8.5" r="1.5" />
+      <polyline points="21 15 16 10 5 21" />
+    </svg>
+  )}
+  <span class="placeholder-panel__label">{label}</span>
+</div>

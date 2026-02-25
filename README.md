@@ -2,7 +2,7 @@
 
 Static marketing/documentation website for the [BlenderKit Godot plugin](https://github.com/BlenderKit/blenderkit-godot).
 
-Built with [Astro](https://astro.build) and [Tailwind CSS v4](https://tailwindcss.com), deployed to GitHub Pages.
+Built with [Astro](https://astro.build) and plain CSS, deployed to GitHub Pages.
 
 ## Development
 

@@ -10,6 +10,18 @@ const {
 } = Astro.props;
 
 const base = import.meta.env.BASE_URL;
+const navLinks = [
+  { href: '#requirements', label: 'Requirements' },
+  { href: '#install', label: 'Install' },
+  { href: '#enable', label: 'Enable' },
+  { href: '#use', label: 'Use' },
+  { href: 'https://github.com/BlenderKit/blenderkit-godot', label: 'GitHub', external: true },
+];
+const footerLinks = [
+  { href: 'https://github.com/BlenderKit/blenderkit-godot', label: 'GitHub Repo' },
+  { href: 'https://blenderkit.com', label: 'BlenderKit.com' },
+  { href: 'https://github.com/BlenderKit/blenderkit-godot/blob/main/LICENSE', label: 'License (GPLv2)' },
+];
 ---
 
 <!doctype html>
@@ -19,40 +31,31 @@ const base = import.meta.env.BASE_URL;
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
+    <link rel="icon" type="image/x-icon" href={`${base}/favicon.ico`} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
     <link
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
   </head>
   <body>
-    <!-- Nav -->
-    <nav
-      style="position:sticky;top:0;z-index:50;background-color:#111114;border-bottom:1px solid #2a2a30;"
-    >
-      <div
-        style="max-width:1100px;margin:0 auto;padding:0 1.5rem;display:flex;align-items:center;justify-content:space-between;height:3.5rem;"
-      >
-        <a
-          href="#"
-          style="font-weight:700;font-size:1.1rem;color:#e8e8ea;text-decoration:none;letter-spacing:-0.01em;"
-        >
-          <span style="color:#ff6600;">BlenderKit</span> for Godot
+    <nav class="site-nav">
+      <div class="container site-nav__inner">
+        <a href="#" class="site-nav__brand">
+          <span class="site-nav__brand-accent">BlenderKit</span> for Godot
         </a>
-        <div style="display:flex;gap:1.75rem;align-items:center;">
-          <a href="#requirements" style="color:#9898a0;text-decoration:none;font-size:0.9rem;font-weight:500;" onmouseover="this.style.color='#e8e8ea'" onmouseout="this.style.color='#9898a0'">Requirements</a>
-          <a href="#install" style="color:#9898a0;text-decoration:none;font-size:0.9rem;font-weight:500;" onmouseover="this.style.color='#e8e8ea'" onmouseout="this.style.color='#9898a0'">Install</a>
-          <a href="#enable" style="color:#9898a0;text-decoration:none;font-size:0.9rem;font-weight:500;" onmouseover="this.style.color='#e8e8ea'" onmouseout="this.style.color='#9898a0'">Enable</a>
-          <a href="#use" style="color:#9898a0;text-decoration:none;font-size:0.9rem;font-weight:500;" onmouseover="this.style.color='#e8e8ea'" onmouseout="this.style.color='#9898a0'">Use</a>
-          <a
-            href="https://github.com/BlenderKit/blenderkit-godot"
-            target="_blank"
-            rel="noopener"
-            style="color:#9898a0;text-decoration:none;font-size:0.9rem;font-weight:500;"
-            onmouseover="this.style.color='#e8e8ea'" onmouseout="this.style.color='#9898a0'"
-          >GitHub</a>
+        <div class="site-nav__links">
+          {navLinks.map(({ href, label, external = false }) => (
+            <a
+              href={href}
+              class="site-nav__link"
+              target={external ? '_blank' : undefined}
+              rel={external ? 'noopener' : undefined}
+            >
+              {label}
+            </a>
+          ))}
         </div>
       </div>
     </nav>
@@ -61,36 +64,17 @@ const base = import.meta.env.BASE_URL;
       <slot />
     </main>
 
-    <!-- Footer -->
-    <footer style="border-top:1px solid #2a2a30;padding:2.5rem 1.5rem;margin-top:5rem;">
-      <div
-        style="max-width:1100px;margin:0 auto;display:flex;flex-wrap:wrap;gap:1.5rem;align-items:center;justify-content:space-between;"
-      >
-        <span style="color:#9898a0;font-size:0.875rem;">
+    <footer class="site-footer">
+      <div class="container site-footer__inner">
+        <span class="site-footer__text">
           &copy; {new Date().getFullYear()} BlenderKit. Free and Open Source under GPLv2.
         </span>
-        <div style="display:flex;gap:1.5rem;">
-          <a
-            href="https://github.com/BlenderKit/blenderkit-godot"
-            target="_blank"
-            rel="noopener"
-            style="color:#9898a0;text-decoration:none;font-size:0.875rem;"
-            onmouseover="this.style.color='#ff6600'" onmouseout="this.style.color='#9898a0'"
-          >GitHub Repo</a>
-          <a
-            href="https://blenderkit.com"
-            target="_blank"
-            rel="noopener"
-            style="color:#9898a0;text-decoration:none;font-size:0.875rem;"
-            onmouseover="this.style.color='#ff6600'" onmouseout="this.style.color='#9898a0'"
-          >BlenderKit.com</a>
-          <a
-            href="https://github.com/BlenderKit/blenderkit-godot/blob/main/LICENSE"
-            target="_blank"
-            rel="noopener"
-            style="color:#9898a0;text-decoration:none;font-size:0.875rem;"
-            onmouseover="this.style.color='#ff6600'" onmouseout="this.style.color='#9898a0'"
-          >License (GPLv2)</a>
+        <div class="site-footer__links">
+          {footerLinks.map(({ href, label }) => (
+            <a href={href} target="_blank" rel="noopener" class="site-footer__link">
+              {label}
+            </a>
+          ))}
         </div>
       </div>
     </footer>
@@ -99,4 +83,107 @@ const base = import.meta.env.BASE_URL;
 
 <style is:global>
   @import '../styles/global.css';
+</style>
+
+<style>
+  .site-nav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    border-bottom: 1px solid var(--color-border);
+    background: var(--color-bg);
+    background: color-mix(in srgb, var(--color-bg) 92%, transparent);
+    backdrop-filter: blur(8px);
+  }
+
+  .site-nav__inner {
+    min-height: 3.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .site-nav__brand {
+    color: var(--color-text);
+    font-size: 1.1rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .site-nav__brand-accent {
+    color: var(--color-accent);
+  }
+
+  .site-nav__links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.9rem 1.4rem;
+  }
+
+  .site-nav__link {
+    color: var(--color-muted);
+    font-size: 0.9rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: color 0.15s;
+  }
+
+  .site-nav__link:hover {
+    color: var(--color-text);
+  }
+
+  .site-footer {
+    margin-top: 5rem;
+    padding: 2.5rem 0;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .site-footer__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+  }
+
+  .site-footer__text {
+    color: var(--color-muted);
+    font-size: 0.875rem;
+  }
+
+  .site-footer__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem 1.5rem;
+  }
+
+  .site-footer__link {
+    color: var(--color-muted);
+    font-size: 0.875rem;
+    text-decoration: none;
+    transition: color 0.15s;
+  }
+
+  .site-footer__link:hover {
+    color: var(--color-accent);
+  }
+
+  @media (max-width: 900px) {
+    .site-nav__inner {
+      align-items: flex-start;
+      flex-direction: column;
+      padding-top: 0.75rem;
+      padding-bottom: 0.75rem;
+    }
+
+    .site-nav__links {
+      width: 100%;
+      justify-content: flex-start;
+    }
+  }
 </style>

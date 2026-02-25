@@ -1,15 +1,7 @@
----
-const base = import.meta.env.BASE_URL;
----
-
-<section style="padding:5rem 1.5rem 4rem;text-align:center;">
-  <div style="max-width:800px;margin:0 auto;">
-    <!-- Logo placeholder -->
-    <div
-      style="width:5rem;height:5rem;margin:0 auto 2rem;border-radius:1rem;background-color:#1a1a1f;border:1px solid #2a2a30;display:flex;align-items:center;justify-content:center;"
-    >
+<section class="hero">
+  <div class="hero__inner">
+    <div class="hero__logo-shell panel" aria-hidden="true">
       <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <!-- BlenderKit-style icon: orange B -->
         <rect width="40" height="40" rx="8" fill="#ff6600" fill-opacity="0.15"/>
         <text x="8" y="29" font-family="system-ui,sans-serif" font-size="26" font-weight="800" fill="#ff6600">B</text>
         <circle cx="29" cy="27" r="7" fill="#478cbf" fill-opacity="0.9"/>
@@ -17,38 +9,23 @@ const base = import.meta.env.BASE_URL;
       </svg>
     </div>
 
-    <!-- Status badge -->
-    <div style="margin-bottom:1.25rem;">
-      <span
-        style="display:inline-block;background-color:#1a1a1f;border:1px solid #2a2a30;color:#9898a0;font-size:0.75rem;font-weight:500;padding:0.2rem 0.75rem;border-radius:9999px;"
-      >
-        alpha · experimental
-      </span>
-    </div>
+    <p class="hero__status">alpha · experimental</p>
 
-    <!-- Headline -->
-    <h1
-      style="font-size:clamp(2rem,5vw,3.25rem);font-weight:800;color:#e8e8ea;margin:0 0 1rem;letter-spacing:-0.03em;line-height:1.15;"
-    >
-      <span style="color:#ff6600;">BlenderKit</span> for Godot
+    <h1 class="hero__title">
+      <span class="hero__title-accent">BlenderKit</span> for Godot
     </h1>
 
-    <!-- Subline -->
-    <p
-      style="font-size:clamp(1rem,2.5vw,1.25rem);color:#9898a0;margin:0 0 2.5rem;line-height:1.6;max-width:560px;margin-left:auto;margin-right:auto;"
-    >
+    <p class="hero__subtitle">
       Download assets from BlenderKit.com directly into your Godot project —
       one click, no manual export.
     </p>
 
-    <!-- CTAs -->
-    <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin-bottom:4rem;">
+    <div class="hero__actions">
       <a
         href="https://github.com/BlenderKit/blenderkit-godot/releases"
         target="_blank"
         rel="noopener"
-        style="display:inline-block;background-color:#ff6600;color:#fff;font-weight:600;font-size:0.95rem;padding:0.75rem 1.75rem;border-radius:0.5rem;text-decoration:none;transition:background-color 0.15s;"
-        onmouseover="this.style.backgroundColor='#ff8533'" onmouseout="this.style.backgroundColor='#ff6600'"
+        class="hero__button hero__button--primary"
       >
         Download Latest Release ↓
       </a>
@@ -56,38 +33,189 @@ const base = import.meta.env.BASE_URL;
         href="https://github.com/BlenderKit/blenderkit-godot"
         target="_blank"
         rel="noopener"
-        style="display:inline-block;background-color:#1a1a1f;color:#e8e8ea;font-weight:600;font-size:0.95rem;padding:0.75rem 1.75rem;border-radius:0.5rem;text-decoration:none;border:1px solid #2a2a30;transition:border-color 0.15s;"
-        onmouseover="this.style.borderColor='#9898a0'" onmouseout="this.style.borderColor='#2a2a30'"
+        class="hero__button hero__button--secondary"
       >
         View on GitHub
       </a>
     </div>
 
-    <!-- Architecture diagram (text-based) -->
-    <div
-      style="background-color:#1a1a1f;border:1px solid #2a2a30;border-radius:0.75rem;padding:1.75rem 2rem;text-align:left;font-family:'Courier New',Courier,monospace;font-size:0.8rem;color:#9898a0;line-height:1.8;"
-    >
-      <div style="color:#e8e8ea;font-weight:600;margin-bottom:0.75rem;font-family:system-ui,sans-serif;font-size:0.75rem;letter-spacing:0.06em;text-transform:uppercase;">How it works</div>
+    <div class="hero__diagram panel mono-panel">
+      <div class="mono-panel__title">How it works</div>
       <div>
-        <span style="color:#ff6600;">BlenderKit.com</span>
+        <span class="hero__accent">BlenderKit.com</span>
         <span> (browser)</span>
       </div>
-      <div style="padding-left:1rem;">
-        └─ <span style="color:#9898a0;">click "Send to Godot"</span>
+      <div class="hero__indent-1">
+        └─ <span>click "Send to Godot"</span>
       </div>
-      <div style="padding-left:2rem;">
-        └─ <span style="color:#478cbf;">BlenderKit Client</span>
-        <span style="color:#9898a0;"> (local daemon)</span>
+      <div class="hero__indent-2">
+        └─ <span class="hero__info">BlenderKit Client</span>
+        <span> (local daemon)</span>
       </div>
-      <div style="padding-left:3rem;">
-        └─ <span style="color:#e8e8ea;">downloads asset → </span>
-        <span style="color:#5fa832;">bk_assets/</span>
-        <span style="color:#9898a0;"> in Godot project</span>
+      <div class="hero__indent-3">
+        └─ <span class="hero__text">downloads asset → </span>
+        <span class="hero__success">bk_assets/</span>
+        <span> in Godot project</span>
       </div>
-      <div style="padding-left:4rem;">
-        └─ <span style="color:#478cbf;">Godot Editor</span>
-        <span style="color:#9898a0;"> auto-imports</span>
+      <div class="hero__indent-4">
+        └─ <span class="hero__info">Godot Editor</span>
+        <span> auto-imports</span>
       </div>
     </div>
   </div>
 </section>
+
+<style>
+  .hero {
+    padding: 5rem 1.5rem 4rem;
+    text-align: center;
+  }
+
+  .hero__inner {
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  .hero__logo-shell {
+    width: 5rem;
+    height: 5rem;
+    margin: 0 auto 2rem;
+    display: grid;
+    place-items: center;
+    border-radius: 1rem;
+  }
+
+  .hero__status {
+    display: inline-block;
+    margin: 0 0 1.25rem;
+    padding: 0.2rem 0.75rem;
+    border: 1px solid var(--color-border);
+    border-radius: 9999px;
+    background: var(--color-surface);
+    color: var(--color-muted);
+    font-size: 0.75rem;
+    font-weight: 500;
+  }
+
+  .hero__title {
+    margin: 0 0 1rem;
+    color: var(--color-text);
+    font-size: clamp(2rem, 5vw, 3.25rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+  }
+
+  .hero__title-accent {
+    color: var(--color-accent);
+  }
+
+  .hero__subtitle {
+    max-width: 560px;
+    margin: 0 auto 2.5rem;
+    color: var(--color-muted);
+    font-size: clamp(1rem, 2.5vw, 1.25rem);
+    line-height: 1.6;
+  }
+
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+    margin-bottom: 4rem;
+  }
+
+  .hero__button {
+    display: inline-block;
+    padding: 0.75rem 1.75rem;
+    border-radius: 0.5rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.15s, border-color 0.15s;
+  }
+
+  .hero__button--primary {
+    background: var(--color-accent);
+    color: #fff;
+  }
+
+  .hero__button--primary:hover {
+    background: var(--color-accent-hover);
+  }
+
+  .hero__button--secondary {
+    border: 1px solid var(--color-border);
+    background: var(--color-surface);
+    color: var(--color-text);
+  }
+
+  .hero__button--secondary:hover {
+    border-color: var(--color-muted);
+  }
+
+  .hero__diagram {
+    padding: 1.75rem 2rem;
+    text-align: left;
+  }
+
+  .hero__accent {
+    color: var(--color-accent);
+  }
+
+  .hero__info {
+    color: var(--color-info);
+  }
+
+  .hero__success {
+    color: var(--color-success);
+  }
+
+  .hero__text {
+    color: var(--color-text);
+  }
+
+  .hero__indent-1 {
+    padding-left: 1rem;
+  }
+
+  .hero__indent-2 {
+    padding-left: 2rem;
+  }
+
+  .hero__indent-3 {
+    padding-left: 3rem;
+  }
+
+  .hero__indent-4 {
+    padding-left: 4rem;
+  }
+
+  @media (max-width: 640px) {
+    .hero {
+      padding-top: 4rem;
+    }
+
+    .hero__diagram {
+      padding: 1.25rem;
+      font-size: 0.75rem;
+    }
+
+    .hero__indent-1 {
+      padding-left: 0.75rem;
+    }
+
+    .hero__indent-2 {
+      padding-left: 1.5rem;
+    }
+
+    .hero__indent-3 {
+      padding-left: 2.25rem;
+    }
+
+    .hero__indent-4 {
+      padding-left: 3rem;
+    }
+  }
+</style>
