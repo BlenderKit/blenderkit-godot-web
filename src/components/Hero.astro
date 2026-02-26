@@ -1,5 +1,6 @@
 ---
 const base = import.meta.env.BASE_URL;
+const logoWordmarkSrc = `${base}/logo/blenderkit-logo-text-white.png`;
 ---
 
 <section class="hero">
@@ -7,16 +8,16 @@ const base = import.meta.env.BASE_URL;
     <div class="hero__grid">
       <div class="hero__content">
         <h1 class="hero__title">
-          Send <span class="hero__title-accent brand-blenderkit">BlenderKit</span> assets into
-          <span class="brand-godot">Godot</span> project
+          Send <img src={logoWordmarkSrc} alt="BlenderKit" class="hero__title-logo" /> assets into
+          <span class="brand-godot">Godot</span>
         </h1>
 
         <p class="hero__subtitle">
-          A lightweight bridge between BlenderKit.com and
-          your Godot project. Browse on the web, click
+          A lightweight bridge between <a href="https://blenderkit.com" target="_blank" rel="noopener" class="hero__bk-link">BlenderKit.com</a> and
+          your Godot project. Browse on the gallery, click
           <strong>Send to Godot</strong>, and let the plugin
-          import assets directly into
-          <code>bk_assets/</code>.
+          download assets directly as well-named files into
+          specified directory.
         </p>
 
         <div class="hero__actions">
@@ -166,8 +167,13 @@ const base = import.meta.env.BASE_URL;
     max-width: 13ch;
   }
 
-  .hero__title-accent {
-    color: var(--color-blenderkit);
+  .hero__title-logo {
+    display: inline;
+    height: 1.35em;
+    width: auto;
+    vertical-align: middle;
+    margin-inline: 0.15em;
+    transform: translateY(-5px);
   }
 
   .hero__subtitle {
@@ -181,6 +187,17 @@ const base = import.meta.env.BASE_URL;
   .hero__subtitle strong {
     color: var(--color-text);
     font-weight: 700;
+  }
+
+  .hero__bk-link {
+    color: var(--color-blenderkit);
+    text-decoration: none;
+    font-weight: 600;
+  }
+
+  .hero__bk-link:hover {
+    color: var(--color-blenderkit-hover);
+    text-decoration: underline;
   }
 
   .hero__subtitle code {
