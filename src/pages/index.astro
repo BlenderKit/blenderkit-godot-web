@@ -60,24 +60,27 @@ const requirements = [
           <Step
             number={2}
             title="Extract into your Godot project root"
-            text='Unzip the archive into the folder that contains your <code>project.godot</code> file. The <code>addons/blenderkit/</code> folder must end up at the project root.'
+            text='Unzip the archive into the folder that contains your <code>project.godot</code> file. The <code>addons/</code> folder from the archive should unpack to <code>addons/</code> in your project root.'
           />
-        </div>
-
-        <div class="tip-row">
-          <div class="mini-tip panel">
-            <p class="mini-tip__label">Expected path</p>
-            <p class="mini-tip__text"><code>your-project/addons/blenderkit/</code></p>
-          </div>
-          <div class="mini-tip panel">
-            <p class="mini-tip__label">Check</p>
-            <p class="mini-tip__text">If Godot cannot see the plugin, verify you extracted to the project root.</p>
-          </div>
         </div>
       </div>
 
       <div class="split__aside">
-        <PlaceholderPanel label="Screenshot: file extraction placeholder" height="17rem" />
+        <div class="panel mono-panel file-tree">
+          <div class="mono-panel__title">Files added to your project</div>
+          <!-- prettier-ignore -->
+          <pre class="file-tree__body"><span class="file-tree__folder">your-godot-project/</span>
+├── <span class="file-tree__godot">project.godot</span>
+└── <span class="file-tree__folder">addons/</span>
+    └── <span class="file-tree__bkdir">blenderkit/</span>
+        ├── <span class="file-tree__asset">plugin.cfg</span>
+        ├── <span class="file-tree__asset">plugin.gd</span>
+        ├── <span class="file-tree__asset">menu.tscn</span>
+        └── <span class="file-tree__bkdir">client/v1.8.0/</span>
+            ├── <span class="file-tree__asset">blenderkit-client-linux-x86_64</span>
+            ├── <span class="file-tree__asset">blenderkit-client-windows-x86_64.exe</span>
+            └── <span class="file-tree__muted">… (other platforms)</span>
+        </div>
       </div>
     </div>
   </Section>
@@ -326,6 +329,20 @@ const requirements = [
   .file-tree__asset {
     color: var(--color-blenderkit);
     font-weight: 500;
+  }
+
+  .file-tree__bkdir {
+    color: var(--color-blenderkit);
+    font-weight: 700;
+  }
+
+  .file-tree__godot {
+    color: var(--color-accent);
+    font-weight: 500;
+  }
+
+  .file-tree__muted {
+    color: var(--color-muted);
   }
 
   .file-tree__body {
