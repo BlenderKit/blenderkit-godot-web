@@ -7,20 +7,6 @@ export interface Props {
 
 const { number, title, text } = Astro.props;
 
-const stylizeBrands = (value: string) =>
-  value
-    .split(/(<[^>]+>)/g)
-    .map((part) =>
-      part.startsWith('<')
-        ? part
-        : part
-            .replaceAll('BlenderKit', '<span class="brand-blenderkit">BlenderKit</span>')
-            .replaceAll('Godot', '<span class="brand-godot">Godot</span>')
-    )
-    .join('');
-
-const titleHtml = stylizeBrands(title);
-const textHtml = stylizeBrands(text);
 ---
 
 <div
@@ -32,8 +18,8 @@ const textHtml = stylizeBrands(text);
     {number}
   </div>
   <div class="step__body">
-    <h3 class="step__title" set:html={titleHtml} />
-    <p class="step__text" set:html={textHtml} />
+    <h3 class="step__title" set:html={title} />
+    <p class="step__text" set:html={text} />
   </div>
 </div>
 

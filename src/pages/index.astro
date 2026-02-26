@@ -13,17 +13,6 @@ const requirements = [
   { label: 'Web browser', value: 'permission to access local network (to connect to BlenderKit Client)' },
 ];
 
-const stylizeBrands = (value: string) =>
-  value
-    .split(/(<[^>]+>)/g)
-    .map((part) =>
-      part.startsWith('<')
-        ? part
-        : part
-            .replaceAll('BlenderKit', '<span class="brand-blenderkit">BlenderKit</span>')
-            .replaceAll('Godot', '<span class="brand-godot">Godot</span>')
-    )
-    .join('');
 ---
 
 <Base>
@@ -32,18 +21,15 @@ const stylizeBrands = (value: string) =>
   <Divider />
 
   <Section id="requirements" label="Before you start" title="Requirements">
-    <p
-      class="requirements__intro"
-      set:html={stylizeBrands(
-        'BlenderKit Godot Plugin needs a compatible editor setup plus browser permission to talk to the local BlenderKit Client.'
-      )}
-    />
+    <p class="requirements__intro">
+      BlenderKit Godot Plugin needs a compatible editor setup plus browser permission to talk to the local BlenderKit Client.
+    </p>
 
     <div class="requirements__grid">
       {requirements.map(({ label, value }) => (
         <div class="requirements__card panel">
-          <span class="requirements__label" set:html={stylizeBrands(label)} />
-          <span class="requirements__value" set:html={stylizeBrands(value)} />
+          <span class="requirements__label">{label}</span>
+          <span class="requirements__value">{value}</span>
         </div>
       ))}
     </div>
@@ -85,12 +71,7 @@ const stylizeBrands = (value: string) =>
           </div>
           <div class="mini-tip panel">
             <p class="mini-tip__label">Check</p>
-            <p
-              class="mini-tip__text"
-              set:html={stylizeBrands(
-                'If Godot cannot see the plugin, verify you extracted to the project root.'
-              )}
-            />
+            <p class="mini-tip__text">If Godot cannot see the plugin, verify you extracted to the project root.</p>
           </div>
         </div>
       </div>
@@ -155,36 +136,9 @@ const stylizeBrands = (value: string) =>
           />
           <Step
             number={3}
-            title="Asset appears in your project (choose import mode)"
-            text='The asset downloads into <code>bk_assets/</code> in your Godot project root, organized by type (models, materials, etc.). Choose one of the import options below.'
+            title="Asset appears in your project"
+            text='The asset downloads into <code>bk_assets/</code> in your Godot project root, organized by type (models, materials, etc.).'
           />
-          <div class="import-options panel" aria-label="Import options">
-            <p class="import-options__intro">
-              Pick the workflow that matches your project:
-            </p>
-            <div class="import-options__list">
-              <div class="import-options__item">
-                <span class="import-options__badge" aria-hidden="true">A</span>
-                <div>
-                  <p class="import-options__title"><span class="brand-godot">Godot</span> auto-import <span class="import-options__note">(unreliable ATM)</span></p>
-                  <p class="import-options__text">
-                    Leave out <code>.gdignore</code> and let Godot auto-import the assets.
-                  </p>
-                </div>
-              </div>
-              <div class="import-options__item">
-                <span class="import-options__badge" aria-hidden="true">B</span>
-                <div>
-                  <p class="import-options__title">Custom import pipeline</p>
-                  <p class="import-options__text">
-                    Add <code>.gdignore</code> in the asset folder
-                    (`bk_assets/.gdignore`) and process the downloaded files
-                    yourself.
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
         </div>
 
         <div class="panel mono-panel file-tree">
@@ -203,35 +157,25 @@ const stylizeBrands = (value: string) =>
 
       <div class="split__aside">
         <PlaceholderPanel kind="video" height="16rem" label="Demo video / screenshot placeholder" />
-        <div class="mini-tip panel">
-          <p class="mini-tip__label">Import options</p>
-          <p
-            class="mini-tip__text"
-            set:html={stylizeBrands(
-              'Assets land in <code>bk_assets/</code>. <strong>A)</strong> Godot auto-import (unreliable ATM), or <strong>B)</strong> custom pipeline with <code>.gdignore</code>.'
-            )}
-          />
-        </div>
       </div>
     </div>
 
-    <div class="final-cta panel">
-      <div>
-        <p class="final-cta__label">Next up</p>
-        <h3 class="final-cta__title">Add real screenshots and a short 20-second demo clip.</h3>
-        <p class="final-cta__text">
-          The structure is ready for production content. Replace placeholders with editor UI
-          screenshots and a real end-to-end import example.
-        </p>
-      </div>
-      <a
-        class="final-cta__link"
-        href="https://github.com/BlenderKit/blenderkit-godot/issues"
-        target="_blank"
-        rel="noopener"
-      >
-        Track issues on GitHub
-      </a>
+  </Section>
+
+  <Divider />
+
+  <Section id="troubleshooting" label="Having issues?" title="Troubleshooting">
+    <div class="steps">
+      <Step
+        number={1}
+        title="Check existing issues"
+        text='Browse <a href="https://github.com/BlenderKit/blenderkit-godot/issues" target="_blank" rel="noopener">GitHub Issues</a> to see if your problem has already been reported or resolved.'
+      />
+      <Step
+        number={2}
+        title="Open a new issue"
+        text='If nothing matches, <a href="https://github.com/BlenderKit/blenderkit-godot/issues/new" target="_blank" rel="noopener">open a new issue</a> and describe what happened, your OS, Godot version, and any error output.'
+      />
     </div>
   </Section>
 </Base>
@@ -335,77 +279,6 @@ const stylizeBrands = (value: string) =>
     gap: 0.75rem;
   }
 
-  .import-options {
-    padding: 0.95rem 1rem;
-    box-shadow: none;
-    background: rgba(255, 255, 255, 0.015);
-  }
-
-  .import-options__intro {
-    margin: 0 0 0.7rem;
-    color: rgba(255, 255, 255, 0.86);
-    font-size: 0.84rem;
-    font-weight: 600;
-  }
-
-  .import-options__list {
-    display: grid;
-    gap: 0.65rem;
-  }
-
-  .import-options__item {
-    display: grid;
-    grid-template-columns: auto 1fr;
-    gap: 0.7rem;
-    align-items: start;
-    padding: 0.75rem;
-    border-radius: 0.8rem;
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    background: rgba(255, 255, 255, 0.01);
-  }
-
-  .import-options__badge {
-    width: 1.45rem;
-    height: 1.45rem;
-    display: grid;
-    place-items: center;
-    border-radius: 999px;
-    border: 1px solid rgba(71, 140, 191, 0.35);
-    background: rgba(71, 140, 191, 0.12);
-    color: #d6ecfb;
-    font-size: 0.72rem;
-    font-weight: 700;
-    line-height: 1;
-  }
-
-  .import-options__title {
-    margin: 0 0 0.2rem;
-    color: var(--color-text);
-    font-size: 0.86rem;
-    font-weight: 600;
-    line-height: 1.35;
-  }
-
-  .import-options__note {
-    color: var(--color-muted);
-    font-weight: 400;
-  }
-
-  .import-options__text {
-    margin: 0;
-    color: var(--color-muted);
-    font-size: 0.84rem;
-    line-height: 1.45;
-  }
-
-  .import-options__title code,
-  .import-options__text code {
-    padding: 0.1em 0.4em;
-    border-radius: 0.35rem;
-    border: 1px solid rgba(255, 255, 255, 0.11);
-    background: rgba(255, 255, 255, 0.02);
-    color: var(--color-text);
-  }
 
   .mini-tip {
     padding: 0.9rem 0.95rem;
@@ -463,65 +336,6 @@ const stylizeBrands = (value: string) =>
     white-space: pre;
   }
 
-  .final-cta {
-    margin-top: 1rem;
-    padding: 1.15rem;
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 1rem;
-    border-color: rgba(71, 140, 191, 0.16);
-    background: rgba(255, 255, 255, 0.015);
-    box-shadow: none;
-  }
-
-  .final-cta__label {
-    margin: 0 0 0.35rem;
-    color: #b8dbf4;
-    font-size: 0.72rem;
-    font-weight: 700;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-  }
-
-  .final-cta__title {
-    margin: 0;
-    color: var(--color-text);
-    font-size: 1.1rem;
-    font-weight: 700;
-    letter-spacing: -0.02em;
-  }
-
-  .final-cta__text {
-    margin: 0.45rem 0 0;
-    color: var(--color-muted);
-    font-size: 0.88rem;
-    line-height: 1.55;
-    max-width: 60ch;
-  }
-
-  .final-cta__link {
-    flex-shrink: 0;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 2.5rem;
-    padding: 0.6rem 0.85rem;
-    border-radius: 0.75rem;
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    background: rgba(255, 255, 255, 0.03);
-    color: var(--color-text);
-    text-decoration: none;
-    font-size: 0.88rem;
-    font-weight: 600;
-    transition: border-color 0.15s ease, background-color 0.15s ease;
-  }
-
-  .final-cta__link:hover {
-    border-color: rgba(255, 255, 255, 0.2);
-    background: rgba(255, 255, 255, 0.05);
-  }
-
   @media (max-width: 960px) {
     .split,
     .split--wide {
@@ -532,13 +346,6 @@ const stylizeBrands = (value: string) =>
       grid-template-columns: 1fr;
     }
 
-    .final-cta {
-      flex-direction: column;
-    }
-
-    .final-cta__link {
-      width: 100%;
-    }
   }
 
   @media (max-width: 720px) {

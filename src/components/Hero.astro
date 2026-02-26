@@ -1,7 +1,5 @@
 ---
 const base = import.meta.env.BASE_URL;
-const withBase = (path: string) => `${base.replace(/\/$/, '')}/${path.replace(/^\//, '')}`;
-const logoSrc = withBase('/logo/blenderkit-logo-hexa_pure.svg');
 ---
 
 <section class="hero">
@@ -10,13 +8,13 @@ const logoSrc = withBase('/logo/blenderkit-logo-hexa_pure.svg');
       <div class="hero__content">
         <h1 class="hero__title">
           Send <span class="hero__title-accent brand-blenderkit">BlenderKit</span> assets into
-          <span class="brand-godot">Godot</span> in one click.
+          <span class="brand-godot">Godot</span> project
         </h1>
 
         <p class="hero__subtitle">
-          A lightweight bridge between <span class="brand-blenderkit">BlenderKit</span>.com and
-          your <span class="brand-godot">Godot</span> project. Browse on the web, click
-          <strong>Send to <span class="brand-godot">Godot</span></strong>, and let the plugin
+          A lightweight bridge between BlenderKit.com and
+          your Godot project. Browse on the web, click
+          <strong>Send to Godot</strong>, and let the plugin
           import assets directly into
           <code>bk_assets/</code>.
         </p>
@@ -50,7 +48,7 @@ const logoSrc = withBase('/logo/blenderkit-logo-hexa_pure.svg');
           <div class="hero__preview-head">
             <div class="hero__preview-brand">
               <div class="hero__logo-chip">
-                <img src={logoSrc} alt="" width="22" height="22" />
+                <img src={`${base}/logo/blenderkit-logo-hexa_pure.svg`} alt="" width="22" height="22" />
               </div>
               <div>
                 <p class="hero__preview-title">
@@ -75,7 +73,7 @@ const logoSrc = withBase('/logo/blenderkit-logo-hexa_pure.svg');
                     Select an asset and click <strong>Get this model</strong>
                   </span>
                   <span class="hero__flow-step-subline">
-                    Click <strong>Send to <span class="brand-godot">Godot</span></strong> button
+                    Click <strong>Send to Godot</strong> button
                   </span>
                 </span>
               </div>
@@ -93,12 +91,12 @@ const logoSrc = withBase('/logo/blenderkit-logo-hexa_pure.svg');
               <div class="hero__flow-step">
                 <span class="hero__flow-step-badge" aria-hidden="true">3</span>
                 <span class="hero__flow-step-copy">
-                  <span class="hero__flow-step-title">Godot Import</span>
+                  <span class="hero__flow-step-title"><span class="brand-godot">Godot</span> Import</span>
                   <span class="hero__flow-step-choices" aria-label="Godot import options">
                     <span class="hero__flow-step-subline hero__flow-step-subline--choice">
                       <span class="hero__flow-choice-key" aria-hidden="true">A)</span>
                       <span>
-                        <span class="brand-godot">Godot</span> auto-import
+                        Godot auto-import
                         <span class="hero__flow-note">(unreliable ATM)</span>
                       </span>
                     </span>
