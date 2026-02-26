@@ -8,29 +8,27 @@ const logoWordmarkSrc = `${base}/logo/blenderkit-logo-text-white.png`;
     <div class="hero__grid">
       <div class="hero__content">
         <h1 class="hero__title">
-          Send <a
+          Get <a
             href="https://blenderkit.com"
             target="_blank"
             rel="noopener"
             class="hero__title-logo-link"
           >
             <img src={logoWordmarkSrc} alt="BlenderKit" class="hero__title-logo" />
-          </a> assets into
+          </a> assets in
           <a href="https://godotengine.org" target="_blank" rel="noopener" class="hero__title-godot-link">
             <span class="brand-godot">Godot</span>
           </a>
         </h1>
 
         <p class="hero__subtitle">
-          A lightweight bridge between <a
+          Browse the <a
             href="https://blenderkit.com"
             target="_blank"
             rel="noopener"
             class="hero__bk-link"
-          >
-            BlenderKit.com
-          </a> and your Godot project. Browse on the gallery, click <strong>Send to Godot</strong>,
-          and let the plugin download assets directly as well-named files into specified directory.
+          >BlenderKit</a> gallery, click <strong>Send to Godot</strong> on any asset, and it lands
+          directly in your Godot project — organized and ready to use.
         </p>
 
         <div class="hero__actions">
@@ -52,9 +50,14 @@ const logoWordmarkSrc = `${base}/logo/blenderkit-logo-text-white.png`;
           </a>
         </div>
 
-        <p class="hero__status">
-          Status: <strong>ALPHA</strong> <span class="hero__status-emoji" aria-hidden="true">🧪</span>
-        </p>
+        <div class="hero__badges">
+          <p class="hero__status">
+            Status: <strong>ALPHA</strong> <span class="hero__status-emoji" aria-hidden="true">🧪</span>
+          </p>
+          <p class="hero__status">
+            Free &amp; Open Source: <strong>GPLv2</strong> <span class="hero__status-emoji" aria-hidden="true">⚖️</span>
+          </p>
+        </div>
       </div>
 
       <aside class="hero__aside">
@@ -139,6 +142,12 @@ const logoWordmarkSrc = `${base}/logo/blenderkit-logo-text-white.png`;
     grid-template-columns: minmax(0, 1.05fr) minmax(300px, 0.95fr);
     gap: 1.5rem;
     align-items: start;
+  }
+
+  .hero__badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
   }
 
   .hero__status {

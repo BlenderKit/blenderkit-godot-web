@@ -20,9 +20,6 @@ const navLinks = [
   { href: '#troubleshooting', label: 'Issues', emoji: '🐛' },
   { href: 'https://github.com/BlenderKit/blenderkit-godot', label: 'GitHub', emoji: '⭐', external: true },
 ];
-const footerLinks = [
-  { href: 'https://blenderkit.com', label: 'BlenderKit.com' },
-];
 ---
 
 <!doctype html>
@@ -73,19 +70,12 @@ const footerLinks = [
 
     <footer class="site-footer">
       <div class="container site-footer__inner">
-        <div class="site-footer__brand">
+        <a href="https://blenderkit.com" target="_blank" rel="noopener" class="site-footer__brand-link">
           <img src={logoSrc} alt="" class="site-footer__brand-logo" width="22" height="22" />
           <span class="site-footer__text">
-            &copy; {new Date().getFullYear()} <span class="brand-blenderkit">BlenderKit</span>.
+            &copy; {new Date().getFullYear()} BlenderKit.com
           </span>
-        </div>
-        <div class="site-footer__links">
-          {footerLinks.map(({ href, label }) => (
-            <a href={href} target="_blank" rel="noopener" class="site-footer__link">
-              {label}
-            </a>
-          ))}
-        </div>
+        </a>
       </div>
     </footer>
   </body>
@@ -195,18 +185,23 @@ const footerLinks = [
 
   .site-footer__inner {
     display: flex;
-    flex-wrap: wrap;
     align-items: center;
-    justify-content: space-between;
-    gap: 1.5rem;
     padding-top: 1.25rem;
     border-top: 1px solid rgba(255, 255, 255, 0.08);
   }
 
-  .site-footer__brand {
-    display: flex;
+  .site-footer__brand-link {
+    display: inline-flex;
     align-items: center;
     gap: 0.65rem;
+    color: var(--color-blenderkit);
+    font-size: 0.875rem;
+    text-decoration: none;
+    transition: color 0.15s ease;
+  }
+
+  .site-footer__brand-link:hover {
+    color: var(--color-blenderkit-hover);
   }
 
   .site-footer__brand-logo {
@@ -214,25 +209,7 @@ const footerLinks = [
   }
 
   .site-footer__text {
-    color: var(--color-muted);
     font-size: 0.875rem;
-  }
-
-  .site-footer__links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1rem 1.5rem;
-  }
-
-  .site-footer__link {
-    color: var(--color-muted);
-    font-size: 0.875rem;
-    text-decoration: none;
-    transition: color 0.15s ease;
-  }
-
-  .site-footer__link:hover {
-    color: var(--color-accent);
   }
 
   @media (max-width: 900px) {

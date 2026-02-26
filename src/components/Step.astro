@@ -86,6 +86,14 @@ const { number, title, text } = Astro.props;
     text-decoration: underline;
   }
 
+  .step__text :global(a.brand-blenderkit) {
+    color: var(--color-blenderkit);
+  }
+
+  .step__text :global(a.brand-blenderkit:hover) {
+    color: var(--color-blenderkit-hover);
+  }
+
   .step__text :global(code) {
     padding: 0.1em 0.4em;
     border: 1px solid rgba(255, 255, 255, 0.11);
