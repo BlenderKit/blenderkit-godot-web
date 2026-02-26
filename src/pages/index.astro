@@ -4,8 +4,8 @@ import Hero from '../components/Hero.astro';
 import Section from '../components/Section.astro';
 import Step from '../components/Step.astro';
 import Divider from '../components/Divider.astro';
-import PlaceholderPanel from '../components/PlaceholderPanel.astro';
 
+const base = import.meta.env.BASE_URL;
 const requirements = [
   { label: 'Godot Engine', value: '4.X' },
   { label: 'OS', value: 'Linux, Windows, macOS (each comes with different problems)' },
@@ -64,8 +64,7 @@ const requirements = [
           />
         </div>
       </div>
-
-      <div class="split__aside">
+      <div class="split__aside split__aside--use">
         <div class="panel mono-panel file-tree">
           <div class="mono-panel__title">Files added to your project</div>
           <!-- prettier-ignore -->
@@ -79,7 +78,7 @@ const requirements = [
         └── <span class="file-tree__bkdir">client/v1.8.0/</span>
             ├── <span class="file-tree__asset">blenderkit-client-linux-x86_64</span>
             ├── <span class="file-tree__asset">blenderkit-client-windows-x86_64.exe</span>
-            └── <span class="file-tree__muted">… (other platforms)</span>
+            └── <span class="file-tree__muted">… (other platforms)</span></pre>
         </div>
       </div>
     </div>
@@ -88,7 +87,7 @@ const requirements = [
   <Divider />
 
   <Section id="enable" label="Step 2" title="Enable the Plugin">
-    <div class="split">
+    <div class="split split--enable">
       <div class="split__main">
         <div class="steps">
           <Step
@@ -104,19 +103,26 @@ const requirements = [
           <Step
             number={3}
             title="BlenderKit tab appears"
-            text="A new <strong>BlenderKit</strong> tab will appear in the right dock panel next to <em>Inspector</em>. You'll also see <code>BlenderKit:</code> messages in the editor Output."
+            text="A new <strong>BlenderKit</strong> tab should appear in the right dock panel next to <strong>Inspector</strong>.<br>
+            <code>BlenderKit:</code> messages should appear in Output."
           />
         </div>
       </div>
-
-      <div class="split__aside">
-        <PlaceholderPanel label="Screenshot: Godot plugin settings placeholder" height="18rem" />
-        <div class="mini-tip panel">
-          <p class="mini-tip__label">Visible confirmation</p>
-          <p class="mini-tip__text">
-            Look for the right-dock tab and output log messages before testing the browser workflow.
-          </p>
-        </div>
+      <div class="split__aside split__aside--enable">
+        <figure class="enable-shot panel">
+          <img
+            class="enable-shot__image"
+            src={`${base}/screens/enable_blenderkit_plugin_in_project_settings.png`}
+            alt="Godot Project Settings open to the Plugins tab with BlenderKit enabled."
+            width="625"
+            height="299"
+            loading="lazy"
+            decoding="async"
+          />
+          <figcaption class="enable-shot__caption">
+            Project Settings → Plugins tab with BlenderKit enabled.
+          </figcaption>
+        </figure>
       </div>
     </div>
   </Section>
@@ -129,21 +135,38 @@ const requirements = [
         <div class="steps">
           <Step
             number={1}
-            title="Browse BlenderKit.com"
-            text='Open <a href="https://blenderkit.com" target="_blank" rel="noopener">BlenderKit.com</a> in your web browser and browse the asset gallery.'
+            title="Check BlenderKit tab in right dock"
+            text="Locate <strong>BlenderKit</strong> tab in the right dock panel alongside <strong>Inspector</strong>.<br>
+            You might need to use top-right arrows (◀️▶️) to find it amongst other panels."
           />
           <Step
             number={2}
-            title='Click "Send to Godot"'
-            text='On any asset page, click the <strong>Send to Godot</strong> button. The plugin handles the rest automatically.'
+            title="Ensure BlenderKit Client is connected"
+            text='If there is a green checkmark and a <strong>Connected</strong> text, all looks good on the Plugin and Client side.<br>
+            Otherwise see <a href="#troubleshooting">Troubleshooting</a>.'
           />
           <Step
             number={3}
+            title="Browse BlenderKit.com"
+            text='Open <a href="https://blenderkit.com" target="_blank" rel="noopener">BlenderKit.com</a> in your web browser
+            using <strong>Browse Assets</strong> button or otherwise and browse the asset gallery.'
+          />
+          <Step
+            number={4}
+            title='Click [Send to Godot] button'
+            text="On any asset page, click <strong>Get this model</strong> link.<br>
+            Then, on <em>Get the model</em> page, click <strong>Send to Godot</strong> button which should appear shortly."
+          />
+          <Step
+            number={5}
             title="Asset appears in your project"
-            text='The asset downloads into <code>bk_assets/</code> in your Godot project root, organized by type (models, materials, etc.).'
+            text='BlenderKit Client downloads the asset into
+            <code>bk_assets/</code> (or whatever you set up) in your Godot
+            project root, organized by type (models, materials, etc.).<br>
+            You can click the download in the BlenderKit tab to copy its
+            filepath into clipboard.'
           />
         </div>
-
         <div class="panel mono-panel file-tree">
           <div class="mono-panel__title">Example project structure after download</div>
           <pre class="file-tree__body"><span class="file-tree__folder">bk_assets</span>
@@ -156,13 +179,60 @@ const requirements = [
     └── <span class="file-tree__folder">wooden-lamp_84286bab-7077-4bb8-a83f-f035c71e9885</span>
         └── <span class="file-tree__asset">wooden-lamp_e6458d96-fe9f-4b4d-a164-c7d61974be86.blend</span></pre>
         </div>
+        <div class="callout callout--compact panel">
+          <div class="callout__dot" aria-hidden="true"></div>
+          <div>
+            <p class="callout__title">Where&apos;s my button?!</p>
+            <div class="callout__text">
+              <p>
+                The <strong>Send to Godot</strong> button is fickle and elusive as the
+                browser or OS may decide to block the connection to the local BlenderKit
+                Client for security and other reasons.
+              </p>
+              <p>If <strong>Send to Godot</strong> doesn&apos;t appear, try:</p>
+              <ul>
+                <li>Having Godot window <strong>focused and visible</strong> alongside your browser</li>
+                <li>Hard reloading the webpage</li>
+                <li>Updating your OS/browser (esp. Windows 11 with random breakages)</li>
+                <li>Another browser (Firefox worked on any OS so far)</li>
+                <li><a href="#troubleshooting">Troubleshooting</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
       </div>
 
       <div class="split__aside">
-        <PlaceholderPanel kind="video" height="16rem" label="Demo video / screenshot placeholder" />
+        <figure class="use-shot panel">
+          <img
+            class="use-shot__image"
+            src={`${base}/screens/blenderkit_dock.png`}
+            alt="BlenderKit tab in Godot editor's right dock next to Inspector."
+            width="482"
+            height="616"
+            loading="lazy"
+            decoding="async"
+          />
+          <figcaption class="use-shot__caption">
+            <strong>BlenderKit</strong> tab in Godot's right dock.
+          </figcaption>
+        </figure>
+        <figure class="use-shot panel">
+          <img
+            class="use-shot__image"
+            src={`${base}/screens/send_to_godot.png`}
+            alt="The elusive [Send to Godot] button on BlenderKit Get the model page."
+            width="1016"
+            height="669"
+            loading="lazy"
+            decoding="async"
+          />
+          <figcaption class="use-shot__caption">
+            The elusive <strong>Send to Godot</strong> button on BlenderKit <em>Get the model</em> page.
+          </figcaption>
+        </figure>
       </div>
     </div>
-
   </Section>
 
   <Divider />
@@ -231,6 +301,10 @@ const requirements = [
     background: rgba(255, 255, 255, 0.015);
   }
 
+  .callout--compact {
+    margin-top: 0;
+  }
+
   .callout__dot {
     width: 0.6rem;
     height: 0.6rem;
@@ -254,6 +328,40 @@ const requirements = [
     line-height: 1.55;
   }
 
+  .callout__text :global(p) {
+    margin: 0;
+  }
+
+  .callout__text :global(p + p),
+  .callout__text :global(p + ul) {
+    margin-top: 0.45rem;
+  }
+
+  .callout__text :global(ul) {
+    margin: 0.45rem 0 0;
+    padding-left: 1.1rem;
+  }
+
+  .callout__text :global(li + li) {
+    margin-top: 0.2rem;
+  }
+
+  .callout__text :global(a) {
+    color: var(--color-accent);
+    text-decoration: none;
+    text-underline-offset: 0.18em;
+  }
+
+  .callout__text :global(a:hover) {
+    color: var(--color-accent-hover);
+    text-decoration: underline;
+  }
+
+  .callout__text :global(strong) {
+    color: var(--color-text);
+    font-weight: 600;
+  }
+
   .split {
     display: grid;
     grid-template-columns: minmax(0, 1.1fr) minmax(280px, 0.9fr);
@@ -265,23 +373,75 @@ const requirements = [
     grid-template-columns: minmax(0, 1.15fr) minmax(280px, 0.85fr);
   }
 
+  .split--enable {
+    grid-template-columns: minmax(0, 1fr) minmax(360px, 520px);
+    align-items: start;
+  }
+
   .split__main,
   .split__aside {
     display: grid;
     gap: 0.9rem;
   }
 
+  .enable-shot {
+    margin: 0;
+    overflow: hidden;
+    border-color: rgba(255, 255, 255, 0.08);
+    background: rgba(255, 255, 255, 0.01);
+  }
+
+  .enable-shot__image {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 625 / 299;
+    background: #111216;
+  }
+
+  .enable-shot__caption {
+    margin: 0;
+    padding: 0.7rem 0.85rem 0.75rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    color: var(--color-muted);
+    font-size: 0.78rem;
+    line-height: 1.45;
+    background: rgba(255, 255, 255, 0.01);
+  }
+
+  .use-shot {
+    margin: 0;
+    overflow: hidden;
+    border-color: rgba(255, 255, 255, 0.08);
+    background: rgba(255, 255, 255, 0.01);
+  }
+
+  .use-shot__image {
+    display: block;
+    width: 100%;
+    height: auto;
+    background: #111216;
+  }
+
+  .use-shot__caption {
+    margin: 0;
+    padding: 0.7rem 0.85rem 0.75rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    color: var(--color-muted);
+    font-size: 0.78rem;
+    line-height: 1.45;
+    background: rgba(255, 255, 255, 0.01);
+  }
+
+  .use-shot__caption :global(strong) {
+    color: var(--color-text);
+    font-weight: 600;
+  }
+
   .steps {
     display: grid;
     gap: 0.75rem;
   }
-
-  .tip-row {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.75rem;
-  }
-
 
   .mini-tip {
     padding: 0.9rem 0.95rem;
@@ -331,14 +491,14 @@ const requirements = [
     font-weight: 500;
   }
 
-  .file-tree__bkdir {
-    color: var(--color-blenderkit);
-    font-weight: 700;
-  }
-
   .file-tree__godot {
     color: var(--color-accent);
     font-weight: 500;
+  }
+
+  .file-tree__bkdir {
+    color: var(--color-blenderkit);
+    font-weight: 700;
   }
 
   .file-tree__muted {
@@ -355,14 +515,10 @@ const requirements = [
 
   @media (max-width: 960px) {
     .split,
-    .split--wide {
+    .split--wide,
+    .split--enable {
       grid-template-columns: 1fr;
     }
-
-    .tip-row {
-      grid-template-columns: 1fr;
-    }
-
   }
 
   @media (max-width: 720px) {

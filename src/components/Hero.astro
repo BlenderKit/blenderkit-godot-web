@@ -8,16 +8,29 @@ const logoWordmarkSrc = `${base}/logo/blenderkit-logo-text-white.png`;
     <div class="hero__grid">
       <div class="hero__content">
         <h1 class="hero__title">
-          Send <img src={logoWordmarkSrc} alt="BlenderKit" class="hero__title-logo" /> assets into
-          <span class="brand-godot">Godot</span>
+          Send <a
+            href="https://blenderkit.com"
+            target="_blank"
+            rel="noopener"
+            class="hero__title-logo-link"
+          >
+            <img src={logoWordmarkSrc} alt="BlenderKit" class="hero__title-logo" />
+          </a> assets into
+          <a href="https://godotengine.org" target="_blank" rel="noopener" class="hero__title-godot-link">
+            <span class="brand-godot">Godot</span>
+          </a>
         </h1>
 
         <p class="hero__subtitle">
-          A lightweight bridge between <a href="https://blenderkit.com" target="_blank" rel="noopener" class="hero__bk-link">BlenderKit.com</a> and
-          your Godot project. Browse on the gallery, click
-          <strong>Send to Godot</strong>, and let the plugin
-          download assets directly as well-named files into
-          specified directory.
+          A lightweight bridge between <a
+            href="https://blenderkit.com"
+            target="_blank"
+            rel="noopener"
+            class="hero__bk-link"
+          >
+            BlenderKit.com
+          </a> and your Godot project. Browse on the gallery, click <strong>Send to Godot</strong>,
+          and let the plugin download assets directly as well-named files into specified directory.
         </p>
 
         <div class="hero__actions">
@@ -110,9 +123,7 @@ const logoWordmarkSrc = `${base}/logo/blenderkit-logo-text-white.png`;
               </div>
             </div>
           </div>
-
         </div>
-
       </aside>
     </div>
   </div>
@@ -174,6 +185,17 @@ const logoWordmarkSrc = `${base}/logo/blenderkit-logo-text-white.png`;
     vertical-align: middle;
     margin-inline: 0.15em;
     transform: translateY(-5px);
+  }
+
+  .hero__title-logo-link {
+    display: inline-block;
+    line-height: 0;
+    vertical-align: middle;
+  }
+
+  .hero__title-godot-link {
+    color: inherit;
+    text-decoration: none;
   }
 
   .hero__subtitle {
@@ -301,18 +323,6 @@ const logoWordmarkSrc = `${base}/logo/blenderkit-logo-text-white.png`;
     font-size: 0.78rem;
   }
 
-  .hero__preview-pill {
-    padding: 0.28rem 0.55rem;
-    border-radius: 999px;
-    background: var(--color-accent-soft);
-    color: #b8dbf4;
-    border: 1px solid rgba(71, 140, 191, 0.26);
-    font-size: 0.72rem;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-  }
-
   .hero__flow {
     padding: 1rem 1.1rem;
     border-radius: 0.9rem;
@@ -409,16 +419,8 @@ const logoWordmarkSrc = `${base}/logo/blenderkit-logo-text-white.png`;
     color: var(--color-blenderkit);
   }
 
-  .hero__info {
-    color: var(--color-info);
-  }
-
   .hero__success {
     color: var(--color-success);
-  }
-
-  .hero__text {
-    color: var(--color-text);
   }
 
   @media (max-width: 980px) {
@@ -434,7 +436,6 @@ const logoWordmarkSrc = `${base}/logo/blenderkit-logo-text-white.png`;
     .hero__title {
       max-width: 16ch;
     }
-
   }
 
   @media (max-width: 640px) {

@@ -6,17 +6,10 @@ export interface Props {
 }
 
 const { number, title, text } = Astro.props;
-
 ---
 
-<div
-  class="step panel"
->
-  <div
-    class="step__number"
-  >
-    {number}
-  </div>
+<div class="step panel">
+  <div class="step__number">{number}</div>
   <div class="step__body">
     <h3 class="step__title" set:html={title} />
     <p class="step__text" set:html={text} />

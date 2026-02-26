@@ -8,18 +8,11 @@ export interface Props {
 const { id, label, title } = Astro.props;
 ---
 
-<section
-  id={id}
-  class="section"
->
+<section id={id} class="section">
   <div class="container">
     <div class="section__header">
-      <span class="section__label">
-        {label}
-      </span>
-      <h2 class="section__title">
-        {title}
-      </h2>
+      <span class="section__label">{label}</span>
+      <h2 class="section__title">{title}</h2>
     </div>
     <slot />
   </div>
