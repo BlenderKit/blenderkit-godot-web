@@ -18,6 +18,21 @@ const requirements = [
 <Base>
   <Hero />
 
+  <figure class="intro-shot panel">
+    <img
+      class="intro-shot__image"
+      src={`${base}/screens/godot_editor_with_blenderkit_1080x1080.png`}
+      alt="Godot Editor with the BlenderKit add-on enabled."
+      width="1080"
+      height="1080"
+      loading="eager"
+      decoding="async"
+    />
+    <figcaption class="intro-shot__caption">
+      Godot Editor with the <strong>BlenderKit</strong> add-on enabled.
+    </figcaption>
+  </figure>
+
   <Divider />
 
   <Section id="requirements" label="Before you start" title="Requirements">
@@ -382,6 +397,40 @@ const requirements = [
   .split__aside {
     display: grid;
     gap: 0.9rem;
+  }
+
+  .intro-shot {
+    margin: 1.5rem auto 0;
+    width: max-content;
+    max-width: 100%;
+    overflow: hidden;
+    border-color: rgba(255, 255, 255, 0.08);
+    background: rgba(255, 255, 255, 0.01);
+  }
+
+  .intro-shot__image {
+    display: block;
+    width: 1080px;
+    max-width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    background: #111216;
+  }
+
+  .intro-shot__caption {
+    margin: 0;
+    padding: 0.7rem 0.85rem 0.75rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    color: var(--color-muted);
+    font-size: 0.78rem;
+    line-height: 1.45;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.01);
+  }
+
+  .intro-shot__caption :global(strong) {
+    color: var(--color-text);
+    font-weight: 600;
   }
 
   .enable-shot {
